@@ -233,6 +233,7 @@ Der Inhalt wird höchstens 720 breit, samt Rand, in Styr 44 rem. Mehr bekommt nu
 
 | Baustein | wo er steht | Regel |
 |---|---|---|
+| **Kopf** | `Seite.svelte`, in Styr `Seitenkopf.svelte` | In den Bereichen steht der große Titel auf der Höhe des Profilbilds, auf Unterseiten unter „‹ …“. Knöpfe kommen in den Bereichen deshalb nach rechts, neben das Bild. Ist der Titel zu breit dafür, rückt er darunter, in Styr bricht er um |
 | **Liste** | `.liste`, `.zeile` | Links, worum es geht, rechts, was gilt. Unter dem Finger wird die ganze Zeile grau, und ihre Linien verschwinden |
 | **Überschrift** | `.gruppe > h2`, `.kopf` | Grau über Einstellungen, in Textfarbe über Inhalten. Eine Zahl daneben ist grau und nicht fett |
 | **Hauptknopf** | `--akzent-voll` | Einer je Ansicht, gefüllt. Der zweite Weg daneben ist getönt |
