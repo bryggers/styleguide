@@ -1,15 +1,9 @@
 // Nimmt die Bilder für README.md aus styleguide.html auf:   node werkzeug/bauen.mjs && node werkzeug/bilder.mjs
 // Je Muster vier Fassungen, breit und schmal, hell und dunkel, doppelt so fein wie gezeigt, der Grund durchsichtig. Dauert rund zehn Sekunden.
-// Braucht Playwright. Es liegt schon in den Repos der Apps daneben, von dort wird es genommen.
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
-import { WURZEL } from './quellen.mjs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { WURZEL, playwright } from './quellen.mjs';
 
-const woher = ['styr', 'pleje', 'vink', 'kvit', 'hus'].map((a) => resolve(WURZEL, '..', a, 'app/package.json')).find((p) => existsSync(p) && existsSync(p.replace('package.json', 'node_modules/playwright')));
-if (!woher) throw new Error('Playwright fehlt: In einem der App-Repos daneben `npm ci` laufen lassen.');
-const { chromium } = createRequire(woher)('playwright');
-
+const { chromium } = playwright();
 const ZIEL = `${WURZEL}/bilder`, FASSUNGEN = [['', 1360, 2], ['-schmal', 390, 3]].flatMap(([s, w, f]) => ['hell', 'dunkel'].map((l) => ({ s, w, f, l })));
 /** Die Zimmer haben hell und dunkel dieselben Farben, dort genügt eine Fassung. */
 const NUR_EINS = ['familie'];

@@ -24,12 +24,13 @@ Adressen, Beträge, Hosts. In den Mustern wohnen Anna und Ben.
 ```sh
 node werkzeug/bauen.mjs     # bryggers.css, symbole/, vorlage.html, styleguide.html
 node werkzeug/bilder.mjs    # bilder/ für die README, rund zehn Sekunden
+node werkzeug/breiten.mjs   # läuft auf irgendeiner Breite etwas quer? auch rund zehn Sekunden
 node werkzeug/pruefen.mjs   # Kontraste, und wo die Apps abweichen
 ```
 
 Kein Paket, kein `npm install`. Die App-Repos müssen daneben liegen (`../styr`, `../pleje`, `../vink`, `../hus`,
 `../kvit`, `../bryggers-github`), gelesen wird immer `origin/main`, vorher also dort `git fetch`. Playwright für
-die Bilder kommt aus einem dieser Repos.
+`bilder.mjs` und `breiten.mjs` kommt aus einem dieser Repos.
 
 - **Nichts abtippen, was im Code steht.** Farben, Symbole und Stile der Muster liest der Bau aus den Apps.
 - **Eine Regel kommt erst hinein, wenn es sie gibt:** weil eine App sie schon hat oder weil sie entschieden ist.

@@ -1,6 +1,8 @@
 // Liest, was die Apps wirklich benutzen: Werte, Symbole, Zeichen. Immer aus `origin/main`, nie aus dem Arbeitsordner,
 // dort liegt vielleicht gerade Unfertiges. Die Repos stehen neben diesem, sonst sagt BRYGGERS_REPOS, wo.
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +18,13 @@ const git = (repo, ...was) => execFileSync('git', ['-C', resolve(REPOS, repo), .
 export const datei = (repo, pfad) => git(repo, 'show', `origin/main:${pfad}`);
 export const stand = (repo) => git(repo, 'log', '-1', '--format=%h %cs', 'origin/main').trim();
 export const dateien = (repo, ordner) => git(repo, 'ls-tree', '--name-only', `origin/main:${ordner}`).trim().split('\n');
+
+/** Playwright liegt schon in den Repos der Apps daneben, von dort wird es genommen. */
+export function playwright() {
+	const woher = APPS.map((a) => resolve(REPOS, a, 'app/package.json')).find((p) => existsSync(p) && existsSync(p.replace('package.json', 'node_modules/playwright')));
+	if (!woher) throw new Error('Playwright fehlt: In einem der App-Repos daneben `npm ci` laufen lassen.');
+	return createRequire(woher)('playwright');
+}
 
 /* ---- CSS: gerade genug, um Regeln mit ihrer Umgebung zu lesen ---- */
 
