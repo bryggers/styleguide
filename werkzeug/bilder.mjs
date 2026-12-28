@@ -23,7 +23,7 @@ try {
 		const s = await b.newPage({ viewport: { width: w, height: 1000 }, deviceScaleFactor: f, colorScheme: l === 'hell' ? 'light' : 'dark', reducedMotion: 'reduce' });
 		await s.goto(`file://${WURZEL}/styleguide.html`);
 		// Auf GitHub steht das Bild auf dem Grund von GitHub, nicht auf Papier.
-		await s.addStyleTag({ content: 'body { background: none !important } .plan, .bedienung { display: none !important } .haus { display: block !important; padding: 0 !important }' });
+		await s.addStyleTag({ content: 'body { background: none !important } .plan, .bedienung { display: none !important } .haus { display: block !important; max-width: 992px !important }' });
 		await s.evaluate(() => document.fonts.ready);
 		for (const n of await s.locator('.muster').evaluateAll((m) => m.map((x) => x.dataset.muster))) {
 			if (NUR_EINS.includes(n) && l === 'dunkel') continue;

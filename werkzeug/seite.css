@@ -30,6 +30,7 @@
 	position: relative;
 	display: flex;
 	align-items: center;
+	height: 100%;
 	min-height: 44px;
 	padding: 6px 4px 6px 9px;
 	background: var(--grund-bryggers);
@@ -38,7 +39,8 @@
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
-	overflow-wrap: normal;
+	overflow-wrap: anywhere;
+	hyphens: auto;
 	transition: background-color 0.25s ease;
 }
 
@@ -81,34 +83,34 @@
 	}
 }
 
+/* Am Mac steht der Grundriss links und bleibt stehen, sonst kommt er nach dem Kopf. */
 @media (min-width: 1100px) {
 	.haus {
 		display: grid;
-		grid-template-columns: 236px minmax(0, 1fr);
+		grid-template-columns: 14rem minmax(0, 1fr);
 		column-gap: var(--raum-7);
-		max-width: 1340px;
-		margin: 0 auto;
-		padding-left: var(--raum-5);
+		max-width: calc(var(--breite) + 14rem + 5 * var(--raum-4));
 	}
 
-	.plan {
+	.haus > * {
+		grid-column: 2;
+	}
+
+	.haus > .plan {
 		position: sticky;
 		top: var(--raum-4);
+		grid-row: 1 / span 40;
+		grid-column: 1;
 		align-self: start;
 		max-height: calc(100vh - 2 * var(--raum-4));
 		overflow-y: auto;
 	}
-
-	.haus > .dokument {
-		width: 100%;
-	}
 }
 
 @media (max-width: 1099.98px) {
-	.plan {
-		max-width: 520px;
-		margin: 0 auto;
-		padding: var(--raum-4) var(--raum-4) 0;
+	.haus > .plan {
+		max-width: 30rem;
+		margin-top: var(--raum-7);
 	}
 }
 
@@ -217,6 +219,12 @@
 	box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
 }
 
+@media (max-width: 359.98px) {
+	.wahl button {
+		padding-inline: 10px;
+	}
+}
+
 /* ---- Farbwerte zum Kopieren ---- */
 .farbe {
 	display: inline-flex;
@@ -271,7 +279,6 @@
 
 	.haus {
 		display: block;
-		padding: 0;
 	}
 
 	.farbe {

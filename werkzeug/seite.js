@@ -37,6 +37,6 @@ for (const m of document.querySelectorAll('.muster[data-fuer]')) m.shadowRoot.ad
 		e.preventDefault();
 		const alle = [...tab.parentElement.querySelectorAll('a')];
 		tab.closest('nav').style.setProperty('--i', alle.indexOf(tab));
-		for (const x of alle) x.classList.toggle('gewaehlt', x === tab);
+		for (const x of alle) { x.classList.toggle('gewaehlt', x === tab); if (x === tab) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }
 	}
 });

@@ -139,11 +139,12 @@
 	--grund-bryggers: #17264f;
 }
 
+/* Zweimal :root, damit es auch im Dunkeln gewinnt. */
 @media (prefers-contrast: more) {
-	:root {
+	:root:root {
 		--text-zweit: var(--text);
-		--linie: var(--text-zweit);
-		--linie-leise: var(--text-zweit);
+		--linie: var(--text);
+		--linie-leise: var(--text);
 	}
 }
 
@@ -258,8 +259,20 @@ h4 {
 p,
 li,
 dd,
+td,
+th,
+summary,
 figcaption {
 	text-wrap: pretty;
+}
+
+/* Lange Wörter trennt der Browser, kurze bleiben ganz: „Lüftungsanlagen-wartung“, nicht „War-tung“. */
+.dokument :is(h1, h2, h3, h4, p, li, dd, td, th, summary, figcaption) {
+	overflow-wrap: break-word;
+	hyphens: auto;
+	-webkit-hyphenate-limit-before: 5;
+	-webkit-hyphenate-limit-after: 5;
+	hyphenate-limit-chars: 16 5 5;
 }
 
 /* Abschnitte trennt Luft, keine Linie. Über einer Überschrift ist immer mehr Platz als darunter. */
@@ -283,6 +296,15 @@ figcaption {
 	margin-top: var(--raum-5);
 }
 
+/* In einer Titelzeile gehört der Abstand der Zeile, nicht der Überschrift darin. */
+.dokument * + .titelzeile {
+	margin-top: var(--raum-7);
+}
+
+.dokument .titelzeile > * {
+	margin-top: 0;
+}
+
 /* Überschrift mit der Kachel der App davor */
 .titelzeile {
 	display: flex;
@@ -293,6 +315,8 @@ figcaption {
 
 .titelzeile > :is(h1, h2, h3) {
 	flex: 1 1 16rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .titelzeile > .stand {
@@ -338,7 +362,6 @@ a {
 	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.18em;
-	overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
@@ -462,6 +485,11 @@ a {
 	color: inherit;
 }
 
+.kopf code {
+	background: var(--papier);
+	color: var(--tinte);
+}
+
 .kopf :focus-visible {
 	outline-color: var(--papier);
 }
@@ -518,6 +546,7 @@ a {
 }
 
 .karten > .karte {
+	min-width: 0;
 	margin-top: 0 !important;
 }
 
@@ -537,7 +566,8 @@ a {
 	font-weight: 600;
 	line-height: 1.4;
 	letter-spacing: 0;
-	white-space: nowrap;
+	flex: none;
+	max-width: 100%;
 	vertical-align: middle;
 }
 
@@ -866,6 +896,10 @@ figcaption {
 	margin-top: 0 !important;
 }
 
+.bilder {
+	container-type: inline-size;
+}
+
 /* Zwei iPhones passen auch auf einem iPhone nebeneinander. */
 @media (max-width: 679.98px) {
 	.bilder:has(> .iphone:nth-child(2)) > .iphone {
@@ -875,6 +909,13 @@ figcaption {
 
 	.bilder:has(> .iphone:nth-child(2)) {
 		column-gap: var(--raum-4);
+	}
+}
+
+/* Mit sehr großer Schrift passt unter ein halbes Bild keine Unterschrift mehr. */
+@container (max-width: 15rem) {
+	.bilder:has(> .iphone:nth-child(2)) > .iphone {
+		width: 100%;
 	}
 }
 
@@ -936,6 +977,18 @@ figcaption {
 @media (min-width: 600px) {
 	.diagramm svg.schmal {
 		display: none;
+	}
+}
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+	.diagramm text {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 359.98px) {
+	.diagramm svg.schmal text {
+		font-size: 14px;
 	}
 }
 
@@ -1040,8 +1093,18 @@ details > :not(summary) {
 	margin-inline: var(--raum-5) !important;
 }
 
-details > :last-child:not(summary) {
-	margin-bottom: var(--raum-5);
+details > .bild {
+	max-width: calc(100% - 2 * var(--raum-5));
+}
+
+/* Der Rand unten gehört dem Feld. Am letzten Kind fiele er mit dessen eigenem zusammen. */
+details[open] {
+	padding-bottom: var(--raum-5);
+}
+
+/* Was darin liegt, hebt sich vom Feld ab. */
+details :is(.liste, .tabelle, .karte) {
+	background: var(--flaeche-tief);
 }
 
 /* ---- Inhalt: wohin man springen kann ---- */
@@ -1059,8 +1122,9 @@ details > :last-child:not(summary) {
 
 .inhalt a {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--raum-3);
+	gap: var(--raum-1) var(--raum-3);
 	min-height: 44px;
 	padding: var(--raum-2) 0;
 	color: var(--text);
@@ -1077,7 +1141,7 @@ details > :last-child:not(summary) {
 	}
 }
 
-/* ---- Fußzeile ---- */
+/* ---- Fußzeile: woher und von wann ---- */
 .fuss {
 	display: flex;
 	flex-wrap: wrap;
@@ -1191,6 +1255,13 @@ details > :last-child:not(summary) {
 	h4,
 	.titelzeile {
 		break-after: avoid;
+	}
+
+	pre,
+	pre code {
+		overflow: visible;
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
 	}
 
 	.bild.iphone {

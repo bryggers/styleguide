@@ -1,0 +1,34 @@
+# Lizenzen
+
+Der Styleguide steht unter der **GNU Affero General Public License 3.0 oder später** (`AGPL-3.0-or-later`, Text in
+[LICENSE](LICENSE)), wie die Apps. Zwei Dinge darin kommen von anderen:
+
+| Was | Lizenz |
+|---|---|
+| Schrift in `bryggers.css` und `werkzeug/schrift/` | [Albert Sans](https://github.com/usted/Albert-Sans), © 2021 The Albert Sans Project Authors, SIL Open Font License 1.1. Hier nur die lateinischen Zeichen in den Stärken 400 bis 700. Der ganze Text steht in [werkzeug/schrift/OFL.txt](werkzeug/schrift/OFL.txt) |
+| Zeichen für Zustände in `bryggers.css`, Zeichen in den Mustern | [Framework7 Icons](https://github.com/framework7io/framework7-icons) v5, © 2016 Vladimir Kharlampidi, MIT. Einige der Zeichen aus Hus sind selbst gezeichnet |
+
+Wer `bryggers.css` weitergibt, gibt beides mit. Der Hinweis oben in der Datei bleibt deshalb stehen.
+
+## Framework7 Icons
+
+The MIT License (MIT)
+
+Copyright (c) 2016 Vladimir Kharlampidi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

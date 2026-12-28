@@ -22,17 +22,26 @@ function einzeln(wahl) {
 	return aus;
 }
 
+/** Was von einer Bedingung am Telefon übrig bleibt: `null`, wenn sie nie gilt, '' wenn immer. „Kontrast erhöhen“ und weniger Bewegung bleiben. */
+function am_telefon(u) {
+	if (/@container|@supports|print|max-width: (385|340)px|color-scheme: light/.test(u)) return null;
+	const teile = einzeln(u.replace(/^@media /, '')).filter((t) => !/min-width: (768|1100)px/.test(t));
+	if (!teile.length) return null;
+	return teile.some((t) => /max-width: 767|max-height: 499/.test(t)) ? '' : `@media ${teile.join(', ')}`;
+}
+
 /**
  * Macht aus den Stilen einer App welche für ein Muster: Es gilt immer die Fassung fürs Telefon, auch wenn das Fenster breit ist. `in_`
  * begrenzt Stile einer Komponente auf ihr Element. Dunkel gilt nach dem Gerät oder nach `data-licht` am Muster.
  */
 function fuers_muster(css, in_ = '') {
 	const aus = [];
-	for (const { umgebung, wahl, inhalt } of regeln(css)) {
-		if (umgebung.some((u) => /min-width: (768|1100)px|@container|prefers-contrast|reduced-transparency|print|@supports|max-width: (385|340)px|color-scheme: light/.test(u))) continue;
+	for (const { umgebung: alle, wahl, inhalt } of regeln(css)) {
+		const umgebung = alle.map(am_telefon);
+		if (umgebung.includes(null)) continue;
 		if (/^(html|::view-transition|@property|@font-face)/.test(wahl)) continue;
 		if (wahl.startsWith('@keyframes')) { aus.push(`${wahl}{${inhalt}}`); continue; }
-		const dunkel = umgebung.some((u) => /color-scheme: dark/.test(u)), rest = umgebung.filter((u) => !/color-scheme|max-width: 767|max-height: 499/.test(u));
+		const dunkel = umgebung.some((u) => /color-scheme: dark/.test(u)), rest = umgebung.filter((u) => u && !/color-scheme/.test(u));
 		const w = einzeln(wahl.replace(/:global\(((?:[^()]|\([^()]*\))*)\)/g, '$1')).filter((x) => !/^html/.test(x));
 		if (!w.length) continue;
 		const bau = (wirt) => w.map((x) => (x === ':root' ? wirt || ':host' : `${wirt ? `${wirt} ` : ''}${in_ ? `${in_} ` : ''}${x === 'body' ? '.schirm' : x}`)).join(',');
@@ -47,7 +56,7 @@ const stil = (pfad, in_) => fuers_muster(datei(REF, pfad).match(/<style>([\s\S]*
 /** Was sich je App unterscheidet: der Akzent. Der Rest ist überall gleich, das ist der Punkt. */
 const akzente = APPS.map((a) => {
 	const w = werte(a), nimm = (x) => ['--akzent', '--akzent-leise', '--akzent-voll', '--text-auf-akzent', '--text-auf-voll'].filter((k) => x[k]).map((k) => `${k}:${x[k]}`).join(';');
-	return `:host([data-fuer='${a}']){${nimm(w.hell)}}@media (prefers-color-scheme: dark){:host([data-fuer='${a}']:not([data-licht='hell'])){${nimm(w.dunkel)}}}:host([data-fuer='${a}'][data-licht='dunkel']){${nimm(w.dunkel)}}`;
+	return `:host([data-fuer='${a}']){${nimm(w.hell)}}@media (prefers-color-scheme: dark){:host([data-fuer='${a}']:not([data-licht='hell'])){${nimm(w.dunkel)}}}:host([data-fuer='${a}'][data-licht='dunkel']){${nimm(w.dunkel)}}@media (prefers-contrast: more){:host([data-fuer='${a}'][data-fuer]){${nimm(w.kontrast)}}:host([data-fuer='${a}'][data-licht='dunkel'][data-fuer]){${nimm(w['kontrast-dunkel'])}}}@media (prefers-contrast: more) and (prefers-color-scheme: dark){:host([data-fuer='${a}'][data-fuer]:not([data-licht='hell'])){${nimm(w['kontrast-dunkel'])}}}`;
 }).join('\n');
 
 const komponente = (n) => `app/src/lib/components/${n}.svelte`;
@@ -75,9 +84,11 @@ const BEREICHE = {
 const GEWAEHLT = { styr: 3, pleje: 0, vink: 0, hus: 0, kvit: 1 };
 
 const je_app = (f) => APPS.map((a) => `<div class="je" data-app="${a}">${f(a, INHALT[a])}</div>`).join('');
-const zeile = (z) => `<li><button type="button" class="zeile">${z[4] ? art(z[4], z[5]) : ''}<span class="inhalt"><span class="haupt">${z[0]}</span><span class="neben">${z[1]}</span></span><span class="wann ${z[3]}"><span class="worte">${z[2]}</span></span>${winkel}</button></li>`;
+/** Was in einem Muster nichts bewirkt, ist nur zum Ansehen: nicht im Tastaturlauf und für VoiceOver still. Gedrückt wird es trotzdem grau. */
+const SCHAU = 'aria-hidden="true"', OHNE_TAB = 'type="button" tabindex="-1"';
+const zeile = (z) => `<li><button ${OHNE_TAB} class="zeile">${z[4] ? art(z[4], z[5]) : ''}<span class="inhalt"><span class="haupt">${z[0]}</span><span class="neben">${z[1]}</span></span><span class="wann ${z[3]}"><span class="worte">${z[2]}</span></span>${winkel}</button></li>`;
 const segmente = (s) => `<div class="segmente" role="group">${s.map((x, i) => `<button type="button" aria-pressed="${i === 0}">${x}</button>`).join('')}</div>`;
-const leiste = (a) => `<div class="k-leiste"><nav class="navigation glas" style="--i:${GEWAEHLT[a]};--n:${BEREICHE[a].length}" aria-label="Bereiche von ${NAME[a]}"><div class="tabs"><span class="linse" aria-hidden="true"></span>${BEREICHE[a].map(([s, n], i) => `<a href="#bausteine" class="${i === GEWAEHLT[a] ? 'gewaehlt' : ''}" aria-label="${n}"><span class="symbol" aria-hidden="true">${zeichen(a, s, i === GEWAEHLT[a], '1.5em')}</span></a>`).join('')}</div></nav></div>`;
+const leiste = (a) => `<div class="k-leiste"><nav class="navigation glas" style="--i:${GEWAEHLT[a]};--n:${BEREICHE[a].length}" aria-label="Bereiche von ${NAME[a]}"><div class="tabs"><span class="linse" aria-hidden="true"></span>${BEREICHE[a].map(([s, n], i) => `<a href="#bausteine" ${i === GEWAEHLT[a] ? 'class="gewaehlt" aria-current="true"' : ''} aria-label="${n}"><span class="symbol" aria-hidden="true">${zeichen(a, s, false, '1.5em')}${zeichen(a, s, true, '1.5em')}</span></a>`).join('')}</div></nav></div>`;
 
 /** Unterschrift unter einem Baustein, in der Schrift des Dokuments. */
 const name = (t) => `<p class="heisst">${t}</p>`;
@@ -100,24 +111,24 @@ function bausteine() {
 .k-aktion { position: relative; padding: 16px; border-radius: 18px; background: rgb(0 0 0 / .35) } .k-aktion .stapel { position: static; max-height: none }
 .k-leer { border-radius: 26px; background: var(--flaeche) } .k-leer .leer { padding: 28px 20px } .k-leer h2 { margin-top: 8px }
 .k-leiste { position: relative; padding: 14px 16px; border-radius: 18px; background: linear-gradient(120deg, var(--akzent-leise), var(--flaeche-gedrueckt)) } .k-leiste .navigation { position: relative; width: 100%; max-width: 360px }
-.k-leiste .tabs { grid-template-columns: repeat(var(--n), 1fr) } .k-leiste .linse { width: calc(100% / var(--n)); left: calc(var(--i) * 100% / var(--n)) }
+.k-leiste .tabs { grid-template-columns: repeat(var(--n), 1fr) } .k-leiste .linse { width: calc(100% / var(--n)); left: calc(var(--i) * 100% / var(--n)) } .k-leiste a:not([aria-current]) svg + svg, .k-leiste a[aria-current] svg:first-child { display: none }
 .band p { margin: 0 } .band svg { flex: none; color: var(--schwere-warnung) } .suchfeld svg { flex: none }
 @media (max-width: 640px) { .schirm { padding: 18px 16px; margin-inline: -4px } }`;
 	const html = `<div class="schirm">
 <div class="spalte">
 	<div>${name('Titel und Profilbild')}${je_app((a, i) => `<div class="titelzeile"><span class="titel">${i.titel}</span><span class="plakette" aria-hidden="true">A</span></div>`)}</div>
 	<div>${name('Umschalter')}${je_app((a, i) => segmente(i.segmente))}</div>
-	<div class="k-zeile">${name('Überschrift und Liste')}${je_app((a, i) => `<section class="gruppe"><h2 class="kopf"><span>${i.kopf[0]}</span><span class="anzahl">${i.kopf[1]}</span></h2><ul class="liste">${i.zeilen.map(zeile).join('')}</ul></section>`)}</div>
-	<div>${name('Hauptknopf, zweiter Weg, ruhend')}${je_app((a, i) => `<div class="knoepfe"><button type="button" class="voll">${i.knopf[0]}</button><button type="button" class="ton">${i.knopf[1]}</button><button type="button" class="voll ruht" aria-disabled="true">Sichern</button></div>`)}</div>
-	<div>${name('Suchfeld')}${je_app((a, i) => `<search class="suchfeld">${zeichen(REF, 'suche', false, '1.1em')}<input type="search" placeholder="${i.such}" aria-label="${i.such}"></search>`)}</div>
+	<div class="k-zeile">${name('Überschrift und Liste')}${je_app((a, i) => `<section class="gruppe" ${SCHAU}><h2 class="kopf"><span>${i.kopf[0]}</span><span class="anzahl">${i.kopf[1]}</span></h2><ul class="liste">${i.zeilen.map(zeile).join('')}</ul></section>`)}</div>
+	<div>${name('Hauptknopf, zweiter Weg, ruhend')}${je_app((a, i) => `<div class="knoepfe" ${SCHAU}><button ${OHNE_TAB} class="voll">${i.knopf[0]}</button><button ${OHNE_TAB} class="ton">${i.knopf[1]}</button><button ${OHNE_TAB} class="voll ruht">Sichern</button></div>`)}</div>
+	<div>${name('Suchfeld')}${je_app((a, i) => `<search class="suchfeld" ${SCHAU}>${zeichen(REF, 'suche', false, '1.1em')}<input type="search" tabindex="-1" placeholder="${i.such}" aria-label="${i.such}"></search>`)}</div>
 	<div>${name('Band')}<div class="band warnung">${zeichen('vink', 'warnung', true, '1.3em')}<p>Keine Verbindung. Was hier steht, kann alt sein.</p></div></div>
 	<div>${name('Leiste mit Linse')}${je_app((a) => leiste(a))}</div>
 </div>
 <div class="spalte">
-	<div class="k-schalter">${name('Schalter, graue Überschrift, Fußnote')}${je_app((a, i) => `<section class="gruppe grau"><h2>Mitteilungen auf diesem Gerät</h2><ul class="liste"><li><label class="zeile"><span aria-hidden="true">${i.schalter[0]}<span class="neben">${i.schalter[1]}</span></span><input type="checkbox" role="switch" aria-label="${i.schalter[0]}" checked></label></li><li><label class="zeile"><span aria-hidden="true">Probe</span><input type="checkbox" role="switch" aria-label="Probe"></label></li></ul><p class="fuss">Gilt nur für dieses Gerät.</p></section>`)}</div>
-	<div class="k-hinweis">${name('Hinweis mit Rückgängig')}${je_app((a, i) => `<div class="platz"><div class="hinweis"><span>${i.hinweis}</span><button type="button">Rückgängig</button></div></div>`)}</div>
-	<div>${name('Leere Ansicht, hier eine gute Nachricht')}<div class="k-leer">${je_app((a, i) => `<div class="leer"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l9 9 18-20"/></svg><h2>${i.leer[0]}</h2><p>${i.leer[1]}</p></div>`)}</div></div>
-	<div>${name('Aktionsblatt')}<div class="k-aktion">${je_app((a, i) => `<div class="stapel"><div class="gruppe-knoepfe"><p class="nachricht">${i.frage[0]}</p><button type="button" class="zerstoerend">${i.frage[1]}</button></div><div class="gruppe-knoepfe"><button type="button" class="abbrechen">Abbrechen</button></div></div>`)}</div></div>
+	<div class="k-schalter">${name('Schalter, graue Überschrift, Fußnote')}${je_app((a, i) => `<section class="gruppe grau"><h2 aria-level="4">Mitteilungen auf diesem Gerät</h2><ul class="liste"><li><label class="zeile"><span aria-hidden="true">${i.schalter[0]}<span class="neben">${i.schalter[1]}</span></span><input type="checkbox" role="switch" aria-label="${i.schalter[0]}, ${i.schalter[1]}" checked></label></li><li><label class="zeile"><span aria-hidden="true">Probe</span><input type="checkbox" role="switch" aria-label="Probe"></label></li></ul><p class="fuss">Gilt nur für dieses Gerät.</p></section>`)}</div>
+	<div class="k-hinweis">${name('Hinweis mit Rückgängig')}${je_app((a, i) => `<div class="platz" ${SCHAU}><div class="hinweis"><span>${i.hinweis}</span><button ${OHNE_TAB}>Rückgängig</button></div></div>`)}</div>
+	<div>${name('Leere Ansicht, hier eine gute Nachricht')}<div class="k-leer">${je_app((a, i) => `<div class="leer" ${SCHAU}><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l9 9 18-20"/></svg><h2>${i.leer[0]}</h2><p>${i.leer[1]}</p></div>`)}</div></div>
+	<div>${name('Aktionsblatt')}<div class="k-aktion">${je_app((a, i) => `<div class="stapel" ${SCHAU}><div class="gruppe-knoepfe"><p class="nachricht">${i.frage[0]}</p><button ${OHNE_TAB} class="zerstoerend">${i.frage[1]}</button></div><div class="gruppe-knoepfe"><button ${OHNE_TAB} class="abbrechen">Abbrechen</button></div></div>`)}</div></div>
 </div>
 </div>`;
 	return { css, html, app: REF };
@@ -138,6 +149,7 @@ const familie = (BODEN) => ({
 .oben .tuer { bottom: 0 } .unten .tuer { top: 0; transform: scaleY(-1) }
 /* Die Schwelle: Dort ist die Wand offen, und der Boden läuft in den Flur weiter. */
 .oben::after, .unten::after { content: ''; position: absolute; right: 32px; width: 44px; height: var(--w); background: var(--g) } .oben::after { bottom: calc(-1 * var(--w)) } .unten::after { top: calc(-1 * var(--w)) }
+@media (min-width: 641px) and (max-width: 950px) { .zimmer.oben { padding-bottom: 64px } }
 @media (max-width: 640px) { .haus { grid-template: 'flur' 64px 'styr' auto 'pleje' auto 'vink' auto 'hus' auto 'kvit' auto / 1fr } .zimmer:not(.flur) { flex-direction: row; align-items: center; justify-content: flex-start; padding: 16px 18px } .tuer, .oben::after, .unten::after { display: none } .zimmer > svg:first-child { width: 52px; height: 52px; flex: none } .name b { font-size: 25px } .name { font-size: 18px } .was { font-size: 15px } }`,
 	html: `<div class="haus">${FAMILIE.map(([a, heisst, was], i) => `<div class="zimmer ${i < 3 ? 'oben' : 'unten'}" style="grid-area:${a};--g:${GRUND[a]};--b:${BODEN[a].replaceAll('"', '&quot;')}">${figur(a, 64)}<div><p class="name"><b>${NAME[a]}</b>heißt ${heisst}</p><p class="was">${was}</p></div>${TUER}</div>`).join('')}<div class="zimmer flur" style="grid-area:flur;--g:${GRUND.bryggers};--b:${BODEN.bryggers.replaceAll('"', '&quot;')}">${figur('bryggers', 40)}<p class="name"><b>Bryggers</b>heißt Hauswirtschaftsraum</p></div></div>`
 });
@@ -151,7 +163,7 @@ const zeichen_muster = (wortmarke, BODEN) => ({
 .luft { position: relative; display: grid; place-items: center; padding: 30px 20px 44px; border-radius: 18px; background: var(--flaeche-tief) } .rahmen { padding: 16px; outline: 1.5px dashed var(--akzent); outline-offset: -1px } .rahmen svg { height: 64px; width: auto; max-width: 100% }
 .luft p, .farbig + p { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--text-zweit) }
 .boden { display: flex; align-items: center; gap: 12px; padding: 0 24px; min-height: 138px; background: var(--b), var(--g); color: ${PAPIER}; font-size: 22px; position: relative; isolation: isolate } .boden::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--g); opacity: .88 }
-@media (max-width: 640px) { .blatt { padding: 20px 18px } .rahmen { padding: 13px } .rahmen svg { height: 52px } .reihe { grid-template-columns: 1fr; gap: 10px } .kacheln { gap: 14px 16px } .k44 { gap: 10px 12px } .k29 { gap: 10px 27px } .boden { font-size: 19px } }`,
+@media (max-width: 640px) { .blatt { padding: 20px 18px } .rahmen { padding: 13px } .rahmen svg { height: 52px } .reihe { grid-template-columns: 1fr; gap: 10px } .kacheln { gap: 14px 16px } .k44 { gap: 10px } .k29 { gap: 10px 27px } .boden { font-size: 19px } }`,
 	html: `<div class="blatt">${[88, 44, 29].map((g) => `<div class="reihe"><p class="maß">${g} Punkte</p><div class="kacheln k${g}">${['bryggers', ...APPS].map((a) => kachel(a, g)).join('')}</div></div>`).join('')}
 <div class="marken"><div class="luft"><div class="rahmen">${wortmarke('bryggers')}</div><p>ringsum eine Viertelkachel Luft</p></div><div class="boden" style="--g:${GRUND.kvit};--b:${BODEN.kvit.replaceAll('"', '&quot;')}">${figur('kvit', 52)}<span><b>Kvit</b> heißt quitt</span></div></div></div>`
 });
