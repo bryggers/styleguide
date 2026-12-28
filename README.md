@@ -43,11 +43,11 @@ Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an eine
 | **Pleje** | Pflege | Wartung, Filter, Batterien | Waschküche | Fällig, Geräte, Batterien, Material |
 | **Vink** | Wink | Alarme, Verlauf, Ruhe | Bad | Aktiv, Verlauf, Stumm, Regeln |
 | **Hus** | Haus | Licht, Türen, Strom | Wohnzimmer | Jetzt, Räume, Türen, Energie |
-| **Kvit** | quitt | Post, Rechnungen, Fristen | Büro | Neu, Offen, Ablage |
+| **Kvit** | quitt | Post, Rechnungen, Fristen | Büro | Neu, Offen, Ablage, Ausgaben |
 
 - **Ein Name** ist ein kurzes dänisches Wort, drei bis fünf Buchstaben. Es passt zur Aufgabe und lässt sich auf Deutsch aussprechen, ohne dass jemand fragt.
 - Im Text steht er groß („Vink“), in der Technik klein (`vink`): Adresse, Ordner, Container, Datenbank, Metriken.
-- **Mehr als fünf Bereiche** bekommt keine App. Die Einstellungen hängen am Profilbild, sie sind kein Bereich.
+- **Mehr als fünf Bereiche** bekommt keine App. Die Einstellungen hängen am Profilbild, sie sind kein Bereich. Die Suche in Kvit ist auch keiner: Am iPhone sitzt sie als runder Knopf neben der Leiste.
 - Styr hat eine eigene Org, gehört aber dazu. Klap wohnt woanders.
 
 ## Name und Zeichen
@@ -238,8 +238,11 @@ Der Inhalt wird höchstens 720 breit, samt Rand, in Styr 44 rem. Mehr bekommt nu
 | **Schalter** | `Schalter.svelte` | Gilt in den Einstellungen sofort. Klappt es nicht, springt er zurück. Unter den Eingaben eines Blatts gilt er mit „Sichern“ |
 | **Umschalter** | `.segmente` | Zwei bis fünf gleichrangige Ansichten, alle Felder gleich breit |
 | **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. ⌘F springt hinein |
+| **Filter** | `Merkmale.svelte` | Kapseln über der Liste, je Merkmal eine. Was gewählt ist, steht vorn, ist gefüllt und trägt ein Kreuz. Bisher nur in Kvit |
+| **Auswahl** | `Auswahlleiste.svelte` | Nach „Auswählen“ steht am iPhone dort, wo sonst die Bereiche sind, was mit mehreren Zeilen zugleich geht. Bisher nur in Kvit |
+| **Säulen** | `Saeulen.svelte` | Beträge je Monat oder Jahr, alle in einer Farbe. Eine Zahl trägt nur die gewählte, sonst die höchste. Antippen lässt sich die ganze Spalte. Bisher nur in Kvit |
 | **Band** | `.band` | Oben auf der Seite, solange etwas nicht stimmt, etwa ohne Verbindung |
-| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt gewöhnlich 3 Sekunden, mit „Rückgängig“ 6, mit „Ansehen“ 10 |
+| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt gewöhnlich 3 Sekunden, mit „Rückgängig“ 6, nach dem Papierkorb in Kvit 9, mit „Ansehen“ 10 |
 | **Blatt** | `Formblatt.svelte` | „Abbrechen“ links, „Sichern“ rechts und grau, bis sich etwas geändert hat. Mit `tippen` ist die Tastatur gleich offen |
 | **Aktionsblatt** | `Aktionsblatt.svelte` | Die Frage, wo es kein Rückgängig gibt, oder die Wahl zwischen mehreren Wegen. Rot, was zerstört, „Abbrechen“ fett und für sich |
 | **Wischen** | `Wischzeile.svelte` | Nach links: löschen, erledigen, stummschalten. Nach rechts: was dazukommt. Ab der Hälfte gilt es beim Loslassen, bei zwei Knöpfen auf einer Seite ab 65 % |
@@ -431,7 +434,7 @@ So ist eine README aufgebaut, die von Styr noch nicht:
 1. Symbol (88 breit) und Name in der Mitte.
 2. „*Vink* ist Dänisch und heißt Wink oder Hinweis.“ Danach in wenigen Sätzen, was die App tut und was nicht, und dass sie kein fertiges Produkt ist.
 3. Eine Reihe mit vier oder fünf Aufnahmen, je 150 breit, hell und dunkel, darunter, was man sieht.
-4. Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“. Kvit hat zwei.
+4. Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“. Kvit hat drei.
 5. „Und sonst“, „Was man braucht“, „Installieren“.
 
 - **Sprache:** Oberfläche, Doku, Bezeichner und Kommentare sind deutsch. Die Integrationen für Home Assistant sind englisch, dort liest die ganze Welt mit.
