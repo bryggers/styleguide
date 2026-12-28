@@ -324,9 +324,9 @@ figcaption {
 .dokument :is(h1, h2, h3, h4, p, li, dd, td, th, summary, figcaption) {
 	overflow-wrap: break-word;
 	hyphens: auto;
-	-webkit-hyphenate-limit-before: 5;
-	-webkit-hyphenate-limit-after: 5;
-	hyphenate-limit-chars: 16 5 5;
+	-webkit-hyphenate-limit-before: 6;
+	-webkit-hyphenate-limit-after: 6;
+	hyphenate-limit-chars: 18 6 6;
 }
 
 /* Abschnitte trennt Luft, keine Linie. Über einer Überschrift ist immer mehr Platz als darunter. */

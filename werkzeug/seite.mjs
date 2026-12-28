@@ -79,7 +79,7 @@ ${readFileSync(`${HIER}/seite.css`, 'utf8')}</style>
 <body>
 <main class="dokument haus">
 <header class="kopf"><p class="absender"><span class="zeichen" data-app="bryggers"></span><b>Bryggers</b> für alle, die daran bauen</p><h1>Styleguide</h1><p class="vorspann">${erster.replace(/^<p>|<\/p>$/g, '')}</p></header>
-<nav class="plan" aria-label="Kapitel"><ol>${plan}</ol></nav>
+<nav class="plan" aria-label="Kapitel"><ol class="zimmer">${plan}</ol></nav>
 <section>${weitere.map(zeig).join('\n')}</section>
 ${kapitel.map(({ titel, teile }) => `<section id="${anker(titel)}"><h2>${satz(titel)}</h2>\n${teile.map(zeig).join('\n')}</section>`).join('\n')}
 <footer class="fuss"><span class="kachel klein" data-app="bryggers"></span><p>Bryggers, 28. Dezember 2026</p><p>Alles auf den Mustern ist erfunden.</p></footer>

@@ -5,7 +5,7 @@
 }
 
 /* ---- Der Grundriss: je Kapitel ein Zimmer, in der Mitte der Flur. Gelb ist Licht, und es brennt dort, wo man liest. ---- */
-.plan ol {
+.plan .zimmer {
 	--wand: 4px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
@@ -87,9 +87,9 @@
 @media (min-width: 1100px) {
 	.haus {
 		display: grid;
-		grid-template-columns: 14rem minmax(0, 1fr);
+		grid-template-columns: 15.5rem minmax(0, 1fr);
 		column-gap: var(--raum-7);
-		max-width: calc(var(--breite) + 14rem + 5 * var(--raum-4));
+		max-width: calc(var(--breite) + 15.5rem + 5 * var(--raum-4));
 	}
 
 	.haus > * {
@@ -110,6 +110,10 @@
 @media (max-width: 1099.98px) {
 	.haus > .plan {
 		max-width: 30rem;
+		margin-top: var(--raum-5);
+	}
+
+	.haus > .plan + section {
 		margin-top: var(--raum-7);
 	}
 }
