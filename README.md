@@ -455,7 +455,7 @@ Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal
 | **Pleje, Vink, Hus, Kvit** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und der graue Text darin hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
 | **Alle** | Beim Anmelden wird der wartende Knopf blass statt grau |
 | **Alle** | Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts |
-| **Vink** | Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Wischen und langes Drücken tun es ohne Frage |
+| **Vink** | Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Beim Wischen und im Menü nach langem Drücken geht es ohne Frage |
 | **Vink, Hus** | Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29 |
 | **Pleje, Hus** | Der Knopf in der Zeile heißt einmal `.kapselknopf` und ist getönt, einmal `.pille` und ist grau |
 | **Pleje** | Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt |
