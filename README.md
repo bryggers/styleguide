@@ -249,7 +249,7 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneina
 
 **Glas** gibt es nur am iPhone und nur für das, was schwebt. Nie für einen Knopf, nie im Inhalt. Ab 768 × 500 ist alles deckend, bei „Kontrast erhöhen“ auch.
 
-**Neue Bausteine** entstehen in einer App und wandern von dort in die anderen, verglichen wird mit Pleje. Fünfzehn Dateien, die mindestens vier Apps haben, sind dort bis auf den Namen der App gleich, etwa `zug.ts`, `lauf.ts` und `feder.ts`. Wer eine davon ändert, ändert sie überall. Welche es sind, sagt `node werkzeug/pruefen.mjs`.
+**Neue Bausteine** entstehen in einer App und wandern von dort in die anderen, verglichen wird mit Pleje. Dateien wie `zug.ts`, `lauf.ts` und `feder.ts` sind schon in jeder App gleich, die sie hat, bis auf den Namen der App. Wer so eine ändert, ändert sie überall. Welche es sind, sagt `node werkzeug/pruefen.mjs`.
 
 ## Bewegung
 
