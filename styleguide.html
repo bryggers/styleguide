@@ -815,6 +815,17 @@ ol.liste > li:not(:has(> .nummer))::after {
 	color: var(--text-zweit);
 }
 
+/* Ist ein Wert länger als neun Zeichen („von 90 auf 12 Minuten“), bekommt sein `dt` die Klasse `lang`. Dann stehen Wert und Erklärung in
+   zwei gleich breiten Spalten, und wo dafür kein Platz ist, untereinander. */
+.zahlen:has(dt.lang) {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.zahlen:has(dt.lang) dt {
+	text-align: left;
+	white-space: normal;
+}
+
 /* ---- Tabelle: `div.tabelle` darum, damit sie am iPhone für sich rollt. Mit `stapelt` steht dort jede Zeile als Block. ---- */
 .tabelle {
 	max-width: none;
@@ -940,6 +951,26 @@ tbody th {
 .bild.quadrat {
 	--ecke: var(--radius-innen);
 	width: 480px;
+}
+
+/* Mehrere Aufnahmen in einem breiten Bild sind am iPhone zu klein zum Lesen. Mit `tafel` und einem `div.rolle` um das Bild bleibt es dort
+   820 breit und lässt sich seitlich schieben, bis an den Rand des Bildschirms. Der Punkt Rand ringsum ist für die Linie um das Bild. */
+@media screen and (max-width: 679.98px) {
+	.tafel > .rolle {
+		margin: -1px calc(-1 * var(--raum-4)) -1px -1px;
+		padding: 1px var(--raum-4) 1px 1px;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.tafel > .rolle:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.tafel > .rolle img {
+		width: 820px;
+		max-width: none;
+	}
 }
 
 figcaption {
@@ -1172,6 +1203,60 @@ details :is(.liste, .tabelle, .karte) {
 	background: var(--flaeche-tief);
 }
 
+/* In einem Feld endet die Tafel am Feld, nicht am Bildschirm. */
+details .tafel > .rolle {
+	margin-right: 0;
+	padding-right: 1px;
+}
+
+/* ---- Thema: zum Aufklappen mit Kachel, Titel, einem Satz und Zustand. Für lange Berichte: Was eine Antwort braucht, steht als Abschnitt
+   offen da, alles andere ist eine Zeile. ---- */
+.thema > summary {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	padding-block: 14px;
+	font-weight: 400;
+}
+
+.thema > summary > .worte > * {
+	display: block;
+}
+
+.thema > summary > .worte > .klein {
+	margin-top: 2px;
+}
+
+.thema > summary::after {
+	margin-left: 0;
+}
+
+/* Am iPhone rückt der Zustand unter den Satz. */
+@media (max-width: 679.98px) {
+	.thema > summary {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: start;
+		padding-inline: var(--raum-4);
+	}
+
+	.thema > summary > .stand {
+		grid-area: 2 / 2;
+		justify-self: start;
+	}
+
+	.thema > summary::after {
+		grid-area: 1 / 3;
+		margin-top: 0.4em;
+	}
+
+	.thema > :not(summary) {
+		margin-inline: var(--raum-4) !important;
+	}
+
+	.thema > .bild {
+		max-width: calc(100% - 2 * var(--raum-4));
+	}
+}
+
 /* ---- Inhalt: wohin man springen kann. Kachel, Name, Zustand. Ein langer Name bricht um und bleibt neben seiner Kachel. ---- */
 .inhalt {
 	columns: 22rem auto;
@@ -1324,7 +1409,8 @@ details :is(.liste, .tabelle, .karte) {
 	h2,
 	h3,
 	h4,
-	.titelzeile {
+	.titelzeile,
+	summary {
 		break-after: avoid;
 	}
 
@@ -1333,6 +1419,12 @@ details :is(.liste, .tabelle, .karte) {
 		overflow: visible;
 		overflow-wrap: anywhere;
 		white-space: pre-wrap;
+	}
+
+	/* Der Schatten, der sonst die Linie um ein Bild ist, bliebe beim Umbruch auf der Seite davor hängen. */
+	.bild img {
+		border: 0.6pt solid var(--linie);
+		box-shadow: none;
 	}
 
 	.bild.iphone {
@@ -1348,6 +1440,14 @@ details :is(.liste, .tabelle, .karte) {
 	details::details-content {
 		content-visibility: visible;
 		block-size: auto;
+	}
+
+	details {
+		padding-bottom: var(--raum-4);
+	}
+
+	.thema > summary {
+		grid-template-columns: auto minmax(0, 1fr) auto;
 	}
 
 	summary::after,
@@ -1758,10 +1858,11 @@ code.kurz {
 </head>
 <body>
 <main class="dokument haus">
-<header class="kopf"><p class="absender"><span class="zeichen" data-app="bryggers"></span><b>Bryggers</b> für alle, die daran bauen</p><h1>Styleguide</h1><p class="vorspann">Wie Styr, Pleje, Vink, Hus und Kvit heißen, aussehen, sich bedienen und reden. Und wie aussieht, was von ihnen erzählt: Berichte, Bilder, READMEs.</p></header>
+<header class="kopf"><p class="absender"><span class="zeichen" data-app="bryggers"></span><b>Bryggers</b> für alle, die daran bauen</p><h1>Styleguide</h1><p class="vorspann">Wie Styr, Pleje, Vink, Hus und Kvit heißen, aussehen, sich bedienen und reden. Und wie aussieht, was von ihnen erzählt: Berichte, Bilder, READMEs. Was das für Apps sind, steht auf der <a href="https://github.com/bryggers">Org-Seite</a>.</p></header>
 <nav class="plan" aria-label="Kapitel"><ol class="zimmer"><li><a href="#das-wichtigste">Das Wichtigste</a></li><li><a href="#die-familie">Familie</a></li><li><a href="#name-und-zeichen">Zeichen</a></li><li><a href="#farbe">Farbe</a></li><li><a href="#schrift">Schrift</a></li><li><a href="#ton">Ton</a></li><li><a href="#maß-und-form">Form</a></li><li><a href="#bausteine">Bausteine</a></li><li><a href="#bewegung">Bewegung</a></li><li><a href="#wörter">Wörter</a></li><li><a href="#zustände">Zustände</a></li><li><a href="#mitteilungen">Mitteilungen</a></li><li><a href="#für-alle">Für alle</a></li><li><a href="#an-der-wand">An der Wand</a></li><li><a href="#dokumente">Dokumente</a></li><li><a href="#bilder">Bilder</a></li><li><a href="#schaubilder">Schaubilder</a></li><li><a href="#readmes-und-code">READMEs</a></li><li><a href="#wo-die-apps-noch-abweichen">Abweichungen</a></li><li><a href="#bevor-etwas-dazukommt">Checkliste</a></li></ol></nav>
 <section><p>Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an einer Stelle. Neu sind die <a href="#dokumente">Dokumente</a>, die Wortmarken und die Linien im <a href="#schaubilder">Schaubild</a>. Zusammengetragen am 28. Dezember 2026.</p>
-<div class="tabelle"><table><thead><tr><th>Datei</th><th>Wofür</th></tr></thead><tbody><tr><th><a href="styleguide.html">styleguide.html</a></th><td>dieser Text mit Mustern zum Anfassen. Herunterladen und im Browser öffnen, ein Netz braucht sie nicht</td></tr><tr><th><a href="bryggers.css">bryggers.css</a></th><td>Werte und Bausteine für Dokumente, alles in einer Datei</td></tr><tr><th><a href="vorlage.html">vorlage.html</a></th><td>jeder Baustein eines Dokuments einmal, zum Abschreiben</td></tr><tr><th><a href="symbole">symbole/</a></th><td>Symbole und Wortmarken als SVG</td></tr></tbody></table></div></section>
+<div class="tabelle"><table><thead><tr><th>Datei</th><th>Wofür</th></tr></thead><tbody><tr><th><a href="styleguide.html">styleguide.html</a></th><td>dieser Text mit Mustern zum Anfassen. Herunterladen und im Browser öffnen, ein Netz braucht sie nicht</td></tr><tr><th><a href="bryggers.css">bryggers.css</a></th><td>Werte und Bausteine für Dokumente, alles in einer Datei</td></tr><tr><th><a href="vorlage.html">vorlage.html</a></th><td>jeder Baustein eines Dokuments einmal, zum Abschreiben</td></tr><tr><th><a href="symbole">symbole/</a></th><td>Symbole und Wortmarken als SVG</td></tr></tbody></table></div>
+<p>Die Programme in <a href="werkzeug">werkzeug/</a> bauen das alles aus den Repos der Apps. Das von Hus ist privat, ohne Zugang dazu laufen sie nicht. Was sie bauen, liegt fertig hier.</p></section>
 <section id="das-wichtigste"><h2>Das Wichtigste</h2>
 <ol><li><b>Gleich gebaut, nur die Farbe ist eine andere.</b> Wer eine App kennt, findet sich in allen zurecht.</li><li><b>iPhone zuerst, und zwar wie iOS.</b> Wo Apple eine Antwort hat, nehmen wir die. iPad und Mac bekommen eine Seitenleiste und mehr Platz, keine andere App.</li><li><b>Farbe heißt etwas.</b> Der Normalfall ist grau. Rot, Orange und Gelb gibt es nur, wenn etwas ist, und immer mit Wort oder Zeichen daneben.</li><li><b>Auf die Übersicht kommt, was jemand tun würde.</b> Steht eine Zeile jeden Abend da, gehört sie eine Ebene tiefer.</li><li><b>Rückgängig statt Rückfrage.</b> Gefragt wird nur, wo es kein Zurück gibt.</li><li><b>Was die App nicht weiß, sagt sie.</b> „Alles ruhig“ braucht einen Beleg, sonst steht dort „Stand unbekannt“.</li><li><b>Kurz, auf Deutsch und mit du.</b> Ein Satz sagt, was ist. Wenn nötig, sagt ein zweiter, was zu tun ist.</li><li><b>Keine Zahl ohne Einheit,</b> und beide stehen in derselben Zeile.</li><li><b>Alles geht auch anders:</b> ohne Geste, ohne Farbe, ohne Bewegung und ohne hinzusehen.</li><li><b>Nichts aus einem echten Haushalt.</b> In Bildern, Tests und Texten wohnen Anna und Ben.</li></ol></section>
 <section id="die-familie"><h2>Die Familie</h2>
@@ -2171,7 +2272,7 @@ search.suchfeld input[type='search']{height: auto; min-height: var(--treffflaech
 <dl class="zahlen"><div><dt>38&nbsp;€</dt><dd>für zwei Filter</dd></div><div><dt>184</dt><dd>Tage bis zum nächsten Mal</dd></div></dl></div></div>
 <p>Ein Bericht, eine Anleitung oder eine Übersicht ist keine App. Man liest von oben nach unten und tippt kaum. Dafür gibt es <a href="bryggers.css">bryggers.css</a>: unverändert in ein <code class="kurz">&lt;style&gt;</code> legen, den Text in <code>&lt;main class="dokument"&gt;</code>, fertig. Am schnellsten geht es, <a href="vorlage.html">vorlage.html</a> zu kopieren und den Inhalt zu ersetzen.</p>
 <div class="tabelle"><table class="stapelt"><thead><tr><th></th><th>App</th><th>Dokument</th></tr></thead><tbody><tr><th><b>Grund</b></th><td data-kopf="App">Grau, im Dunkeln Schwarz</td><td data-kopf="Dokument">Papier <button type="button" class="farbe" style="--f:#F6EEDF" data-wert="#F6EEDF">#F6EEDF</button>, im Dunkeln Nacht <button type="button" class="farbe" style="--f:#1B2430" data-wert="#1B2430">#1B2430</button></td></tr><tr><th><b>Schrift</b></th><td data-kopf="App">die des Geräts</td><td data-kopf="Dokument">Albert Sans, Zahlenspalten in der des Geräts</td></tr><tr><th><b>Farbe</b></th><td data-kopf="App">die der App</td><td data-kopf="Dokument">Blau von Bryggers. Ein Abschnitt über eine App nimmt ihre an</td></tr><tr><th><b>Text</b></th><td data-kopf="App">steht in Karten</td><td data-kopf="Dokument">steht auf dem Papier, rund 68 Zeichen breit</td></tr><tr><th><b>Karte</b></th><td data-kopf="App">der Normalfall</td><td data-kopf="Dokument">nur für etwas, das für sich steht</td></tr><tr><th><b>Verweis</b></th><td data-kopf="App">farbig</td><td data-kopf="Dokument">farbig und unterstrichen</td></tr><tr><th><b>Leisten, Glas, Bewegung</b></th><td data-kopf="App">ja</td><td data-kopf="Dokument">nein</td></tr><tr><th><b>Gleich bleiben</b></th><td data-kopf="App">Farben für Zustände, Rundungen, Abstände, Symbole, Wörter, hell und dunkel, 4,5 : 1</td><td data-kopf="Dokument"></td></tr></tbody></table></div>
-<div class="tabelle"><table><thead><tr><th>Baustein</th><th>so</th></tr></thead><tbody><tr><th>Kopf</th><td><code>&lt;header class="kopf"&gt;</code>, einer je Dokument, mit Absender, Überschrift und zwei Sätzen</td></tr><tr><th>Überschrift mit App</th><td><code>&lt;div class="titelzeile"&gt;</code> mit <code>&lt;span class="kachel" data-app="hus"&gt;</code>, bis zu vier Kacheln, sonst die von Bryggers</td></tr><tr><th>Zustand</th><td><code>&lt;span class="stand laeuft"&gt;</code>: läuft, <code class="kurz">wartet</code>: wartet auf dich, <code class="kurz">fertig</code>, <code class="kurz">offen</code>: nicht fertig, <code class="kurz">kaputt</code>: geht nicht</td></tr><tr><th>Frage</th><td><code>&lt;div class="hinweis wartet"&gt;</code>, erst die Frage, dann, was nach dem Ja passiert</td></tr><tr><th>Liste</th><td><code>&lt;ul class="liste"&gt;</code>, als <code class="kurz">&lt;ol&gt;</code> mit Nummern, damit „ja zu 1 und 3“ eine Antwort ist</td></tr><tr><th>Zahlen</th><td><code>&lt;dl class="zahlen"&gt;</code>, untereinander, dahinter, was sie heißen</td></tr><tr><th>Tabelle</th><td><code>&lt;div class="tabelle"&gt;</code> darum, Zahlen mit <code class="kurz">class="zahl"</code>, am iPhone als Blöcke mit <code class="kurz">class="stapelt"</code></td></tr><tr><th>Bild</th><td><code>&lt;figure class="bild iphone"&gt;</code>, <code class="kurz">ipad</code>, <code class="kurz">mac</code> oder <code class="kurz">quadrat</code>, nebeneinander in <code>&lt;div class="bilder"&gt;</code></td></tr><tr><th>Diagramm</th><td><code>&lt;figure class="diagramm"&gt;</code> mit zwei SVG, <code class="kurz">breit</code> und <code class="kurz">schmal</code>. Beschriftet wird an der Linie</td></tr><tr><th>Einzelheiten</th><td><code class="kurz">&lt;details&gt;</code>: Prüfung, Rückweg, alles, was man nur manchmal braucht</td></tr></tbody></table></div>
+<div class="tabelle"><table><thead><tr><th>Baustein</th><th>so</th></tr></thead><tbody><tr><th>Kopf</th><td><code>&lt;header class="kopf"&gt;</code>, einer je Dokument, mit Absender, Überschrift und zwei Sätzen</td></tr><tr><th>Überschrift mit App</th><td><code>&lt;div class="titelzeile"&gt;</code> mit <code>&lt;span class="kachel" data-app="hus"&gt;</code>, bis zu vier Kacheln, sonst die von Bryggers</td></tr><tr><th>Zustand</th><td><code>&lt;span class="stand laeuft"&gt;</code>: läuft, <code class="kurz">wartet</code>: wartet auf dich, <code class="kurz">fertig</code>, <code class="kurz">offen</code>: nicht fertig, <code class="kurz">kaputt</code>: geht nicht</td></tr><tr><th>Frage</th><td><code>&lt;div class="hinweis wartet"&gt;</code>, erst die Frage, dann, was nach dem Ja passiert</td></tr><tr><th>Liste</th><td><code>&lt;ul class="liste"&gt;</code>, als <code class="kurz">&lt;ol&gt;</code> mit Nummern, damit „ja zu 1 und 3“ eine Antwort ist</td></tr><tr><th>Zahlen</th><td><code>&lt;dl class="zahlen"&gt;</code>, untereinander, dahinter, was sie heißen. Ein Wert mit mehr als neun Zeichen bekommt <code class="kurz">class="lang"</code>, dann rückt die Erklärung am iPhone darunter</td></tr><tr><th>Tabelle</th><td><code>&lt;div class="tabelle"&gt;</code> darum, Zahlen mit <code class="kurz">class="zahl"</code>, am iPhone als Blöcke mit <code class="kurz">class="stapelt"</code></td></tr><tr><th>Bild</th><td><code>&lt;figure class="bild iphone"&gt;</code>, <code class="kurz">ipad</code>, <code class="kurz">mac</code> oder <code class="kurz">quadrat</code>, nebeneinander in <code>&lt;div class="bilder"&gt;</code>. Jedes <code class="kurz">&lt;img&gt;</code> mit <code class="kurz">decoding="sync"</code>, sonst zeigt Safari beim Rollen kurz leere Rahmen</td></tr><tr><th>Tafel</th><td><code>&lt;figure class="bild mac tafel"&gt;</code> mit <code>&lt;div class="rolle"&gt;</code> um das Bild: mehrere Aufnahmen in einem. Am iPhone bleibt es 820 breit und lässt sich zur Seite schieben</td></tr><tr><th>Diagramm</th><td><code>&lt;figure class="diagramm"&gt;</code> mit zwei SVG, <code class="kurz">breit</code> und <code class="kurz">schmal</code>. Beschriftet wird an der Linie</td></tr><tr><th>Einzelheiten</th><td><code class="kurz">&lt;details&gt;</code>: Prüfung, Rückweg, alles, was man nur manchmal braucht</td></tr><tr><th>Thema</th><td><code>&lt;details class="thema"&gt;</code>: in der Zeile Kachel, Titel, ein Satz und der Zustand. In einem langen Bericht steht so alles, was keine Antwort braucht. Was eine braucht, steht offen darüber</td></tr></tbody></table></div>
 <ul><li><b>Zimmer sind eckig, Karten rund.</b> Der Kopf ist ein Zimmer: Boden in der Farbe der App, außen herum die Wand, oben ein Fenster.</li><li><b>Das Wichtigste steht im Kopf.</b> Wer nur den liest, weiß Bescheid.</li><li><b>Gedruckt</b> wird immer hell, ohne Zimmer und ohne Papierton, auch wenn der Bildschirm dunkel ist. Zustände und Hinweise behalten ihre Farbe.</li></ul></section>
 <section id="bilder"><h2>Bilder</h2>
 <p>Auf der Org-Seite und bei Instagram steht jede App in ihrem Zimmer: Wand aus Papier, Boden in der Farbe der App, oben ihr Zeichen und „<b>Vink</b> heißt Wink“, darunter eine Karte mit einer Aufnahme. Dasselbe Gerüst für alle, sonst wirkt es zusammengewürfelt. In den READMEs stehen die Aufnahmen für sich.</p>
@@ -2188,9 +2289,10 @@ search.suchfeld input[type='search']{height: auto; min-height: var(--treffflaech
 <ol><li>Symbol (88 breit) und Name in der Mitte.</li><li>„<i>Vink</i> ist Dänisch und heißt Wink oder Hinweis.“ Danach in wenigen Sätzen, was die App tut und was nicht, und dass sie kein fertiges Produkt ist.</li><li>Eine Reihe mit vier oder fünf Aufnahmen, je 150 breit, hell und dunkel, darunter, was man sieht.</li><li>Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“. Kvit hat drei.</li><li>„Und sonst“, „Was man braucht“, „Installieren“.</li></ol>
 <ul><li><b>Sprache:</b> Oberfläche, Doku, Bezeichner und Kommentare sind deutsch. Die Integrationen für Home Assistant sind englisch, dort liest die ganze Welt mit.</li><li><b>Kommentare</b> sagen, was gilt und warum. Wie es früher war, steht im Änderungsverlauf.</li><li><b>Dateien:</b> <code class="kurz">CLAUDE.md</code> als kurzer Einstieg, <code class="kurz">docs/architektur.md</code>, <code class="kurz">docs/oberflaeche.md</code> und <code>docs/aenderungsverlauf.md</code> mit dem Neuesten oben.</li><li><b>Beispiele</b> heißen Anna und Ben und wohnen bei <code class="kurz">example.net</code> oder <code class="kurz">example.org</code>.</li><li><b>Ein Verweis in eine andere App</b> bekommt <code class="kurz">onclick={nach_safari}</code>. Vom Home-Bildschirm aus öffnet iOS ihn sonst in einem Fenster ohne Anmeldung.</li><li><b>Lizenz:</b> AGPL-3.0-or-later.</li></ul></section>
 <section id="wo-die-apps-noch-abweichen"><h2>Wo die Apps noch abweichen</h2>
-<p>Stand 28. Dezember 2026, nachgezählt mit <code>node werkzeug/pruefen.mjs</code> und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Hus fehlen dazu ein paar, die es nicht braucht. Eigene Farben zählen nicht mit.</p>
-<div class="tabelle"><table><thead><tr><th>Wo</th><th>Was</th></tr></thead><tbody><tr><th><b>Styr</b></th><td>Karten haben Rundung 18 statt 26, Blätter je nach Größe 12, 18 oder 38. Der Schalter misst 51 × 31, Überschriften über Karten stehen in Großbuchstaben</td></tr><tr><th><b>Styr</b></th><td>Schriftgrößen sind feste Vielfache. Mit der größten Schrift wird der Titel dadurch 106 Punkte groß statt 60</td></tr><tr><th><b>Styr</b></th><td>Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (<code class="kurz">Formblatt</code>, <code class="kurz">zug</code>, <code class="kurz">lauf</code>, <code class="kurz">ansage</code>), Seiten, Blätter und Schalter also mit eigenen Kurven</td></tr><tr><th><b>Styr</b></th><td>Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28</td></tr><tr><th><b>Pleje</b></th><td>Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0</td></tr><tr><th><b>Pleje, Vink, Hus, Kvit</b></th><td>Im Suchfeld sieht man den Fokus der Tastatur nicht, und der graue Text darin hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“</td></tr><tr><th><b>Alle</b></th><td>Beim Anmelden wird der wartende Knopf blass statt grau</td></tr><tr><th><b>Alle</b></th><td>Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts</td></tr><tr><th><b>Vink</b></th><td>Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Beim Wischen und im Menü nach langem Drücken geht es ohne Frage</td></tr><tr><th><b>Vink, Hus</b></th><td>Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29</td></tr><tr><th><b>Pleje, Hus</b></th><td>Der Knopf in der Zeile heißt einmal <code class="kurz">.kapselknopf</code> und ist getönt, einmal <code class="kurz">.pille</code> und ist grau</td></tr><tr><th><b>Pleje</b></th><td>Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt</td></tr><tr><th><b>Styr, Kvit</b></th><td>Rot, Orange und Grün heißen dort <code class="kurz">--signal-…</code> und <code class="kurz">--rot</code>, <code class="kurz">--orange</code>, <code class="kurz">--gut</code> statt <code class="kurz">--schwere-…</code>, die Töne sind eine Spur anders. Pleje, Vink und Hus benutzen daneben auch noch einzelne <code class="kurz">--signal-…</code></td></tr><tr><th><b>Kvit</b></th><td>Ben heißt dort Bo</td></tr></tbody></table></div>
-<p>Das ist eine Liste, kein Auftrag. Die neuen Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus. Ob Styr nachzieht, ist nicht entschieden.</p></section>
+<p>Stand 28. Dezember 2026, nachgezählt mit <code>node werkzeug/pruefen.mjs</code> und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Styr und Hus fehlen dazu ein paar, die sie nicht brauchen. Eigene Farben zählen nicht mit.</p>
+<div class="tabelle"><table><thead><tr><th>Wo</th><th>Was</th></tr></thead><tbody><tr><th><b>Styr</b></th><td>Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (<code class="kurz">Formblatt</code>, <code class="kurz">zug</code>, <code class="kurz">lauf</code>, <code class="kurz">ansage</code>), Seiten und Blätter also mit eigenen Kurven</td></tr><tr><th><b>Styr</b></th><td>Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28. Mit der größten Schrift liegen im Vorrat Name und Menge übereinander</td></tr><tr><th><b>Pleje</b></th><td>Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0</td></tr><tr><th><b>Pleje, Vink, Hus, Kvit</b></th><td>Der graue Text im Suchfeld hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“</td></tr><tr><th><b>Alle</b></th><td>Im Suchfeld sieht man den Fokus der Tastatur nicht, und beim Anmelden wird der wartende Knopf blass statt grau</td></tr><tr><th><b>Alle</b></th><td>Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts</td></tr><tr><th><b>Vink</b></th><td>Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Beim Wischen und im Menü nach langem Drücken geht es ohne Frage</td></tr><tr><th><b>Vink, Hus</b></th><td>Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29</td></tr><tr><th><b>Pleje, Hus</b></th><td>Der Knopf in der Zeile heißt einmal <code class="kurz">.kapselknopf</code> und ist getönt, einmal <code class="kurz">.pille</code> und ist grau</td></tr><tr><th><b>Pleje</b></th><td>Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt</td></tr><tr><th><b>Styr, Kvit</b></th><td>Rot, Orange und Grün heißen dort <code class="kurz">--signal-…</code> und <code class="kurz">--rot</code>, <code class="kurz">--orange</code>, <code class="kurz">--gut</code> statt <code class="kurz">--schwere-…</code>, die Töne sind eine Spur anders. Pleje, Vink und Hus benutzen daneben auch noch einzelne <code class="kurz">--signal-…</code></td></tr><tr><th><b>Kvit</b></th><td>Ben heißt dort Bo</td></tr></tbody></table></div>
+<p>Das ist eine Liste, kein Auftrag. Die Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus und seit dem 28. auch für Styr.</p>
+<p>Mit Absicht anders ist Styr am Herd: Die Zutaten eines Rezepts sind 44 hoch und haben keine Linien, denn man liest sie und tippt sie nicht an. Im Kochmodus und beim Aufnehmen eines Rezepts sind die Knöpfe 56 bis 72 hoch, wegen der nassen Finger.</p></section>
 <section id="bevor-etwas-dazukommt"><h2>Bevor etwas dazukommt</h2>
 <ul class="liste abhaken"><li><label><input type="checkbox"><span>Ein Bild gezeigt und ein Ja bekommen, auch bei einem Symbol oder einem Wort</span></label></li><li><label><input type="checkbox"><span>iPhone hochkant und quer, iPad, Mac, jeweils hell und dunkel</span></label></li><li><label><input type="checkbox"><span>mit der größten Schrift, mit „Kontrast erhöhen“ und mit „Bewegung reduzieren“</span></label></li><li><label><input type="checkbox"><span>ohne Netz, mit langsamer Antwort, ganz leer und mit drei Jahren Daten</span></label></li><li><label><input type="checkbox"><span>nur mit der Tastatur, nur mit VoiceOver</span></label></li><li><label><input type="checkbox"><span>in jeder App, die dieselbe Datei hat</span></label></li><li><label><input type="checkbox"><span>README-Bilder nachgezogen, wenn man es darauf sieht</span></label></li></ul></section>
 <footer class="fuss"><span class="kachel klein" data-app="bryggers"></span><p>Bryggers, 28. Dezember 2026</p><p>Alles auf den Mustern ist erfunden.</p></footer>

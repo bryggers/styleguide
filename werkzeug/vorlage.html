@@ -43,7 +43,7 @@
 			<li>Reicht ein Satz, ist es keine Aufzählung.</li>
 		</ul>
 
-		<!-- ZAHLEN MIT ERKLÄRUNG. Untereinander, die Zahl rechtsbündig, dahinter, was sie heißt. -->
+		<!-- ZAHLEN MIT ERKLÄRUNG. Untereinander, die Zahl rechtsbündig, dahinter, was sie heißt. Ist ein Wert länger als neun Zeichen, siehe unten bei Styr. -->
 		<h3>Was es gekostet hat</h3>
 		<dl class="zahlen">
 			<div><dt>38 €</dt><dd>für zwei Filter</dd></div>
@@ -93,12 +93,16 @@
 			</table>
 		</div>
 
-		<!-- BILDER. iPhone, iPad und Mac haben feste Breiten. Hell und dunkel gehören in ein <picture>, mit data:-Adressen, wenn die Seite allein stehen soll. -->
+		<!-- BILDER. iPhone, iPad und Mac haben feste Breiten. Hell und dunkel gehören in ein <picture>, mit data:-Adressen, wenn die Seite allein stehen soll.
+		     `decoding="sync"` an jedem Bild, sonst zeigt Safari beim Rollen kurz leere Rahmen. -->
 		<div class="bilder">
-			<figure class="bild iphone"><img alt="Platzhalter für ein Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23f2f2f7'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%23fff'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%23fff'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Die Unterschrift sagt, was man sieht, nicht, dass es ein Bild ist.</figcaption></figure>
-			<figure class="bild iphone"><img alt="Platzhalter für ein zweites Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23000'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%232c2c30'/%3E%3C/svg%3E"><figcaption>Was nebeneinander steht, ist gleich groß.</figcaption></figure>
+			<figure class="bild iphone"><img decoding="sync" alt="Platzhalter für ein Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23f2f2f7'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%23fff'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%23fff'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Die Unterschrift sagt, was man sieht, nicht, dass es ein Bild ist.</figcaption></figure>
+			<figure class="bild iphone"><img decoding="sync" alt="Platzhalter für ein zweites Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23000'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%232c2c30'/%3E%3C/svg%3E"><figcaption>Was nebeneinander steht, ist gleich groß.</figcaption></figure>
 		</div>
-		<figure class="bild ipad"><img alt="Platzhalter für ein Bild vom iPad" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 820'%3E%3Crect width='1180' height='820' fill='%23f2f2f7'/%3E%3Crect width='240' height='820' fill='%23e9e9ef'/%3E%3Crect x='330' y='130' width='760' height='300' rx='26' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Ein iPad steht allein und ist 640 Punkte breit. Ein Bild vom Mac (<code>bild mac</code>) nimmt die ganze Breite.</figcaption></figure>
+		<figure class="bild ipad"><img decoding="sync" alt="Platzhalter für ein Bild vom iPad" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 820'%3E%3Crect width='1180' height='820' fill='%23f2f2f7'/%3E%3Crect width='240' height='820' fill='%23e9e9ef'/%3E%3Crect x='330' y='130' width='760' height='300' rx='26' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Ein iPad steht allein und ist 640 Punkte breit. Ein Bild vom Mac (<code>bild mac</code>) nimmt die ganze Breite.</figcaption></figure>
+
+		<!-- TAFEL. Mehrere Aufnahmen in einem breiten Bild: Mit `tafel` und `div.rolle` lässt es sich am iPhone seitlich schieben, statt winzig zu werden. -->
+		<figure class="bild mac tafel"><div class="rolle" tabindex="0" role="group" aria-label="Bild, lässt sich seitlich schieben"><img decoding="sync" alt="Platzhalter für eine Tafel mit vier Bildern vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-36 -36 1752 924'%3E%3Crect x='-36' y='-36' width='100%25' height='100%25' fill='%23d5ccbd'/%3E%3Cg transform='translate(0 0)'%3E%3Crect width='393' height='852' rx='48' fill='%23f2f2f7'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%23fff'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%23fff'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(429 0)'%3E%3Crect width='393' height='852' rx='48' fill='%23000'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%232c2c30'/%3E%3C/g%3E%3Cg transform='translate(858 0)'%3E%3Crect width='393' height='852' rx='48' fill='%23f2f2f7'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%23fff'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%23fff'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(1287 0)'%3E%3Crect width='393' height='852' rx='48' fill='%23000'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%232c2c30'/%3E%3C/g%3E%3C/svg%3E"></div><figcaption>Vier Aufnahmen in einem Bild. Am iPhone schiebt man es zur Seite.</figcaption></figure>
 	</section>
 
 	<section id="vink" data-app="vink">
@@ -166,7 +170,31 @@
 			<h2>Die Kiste im Keller fehlt in Styr</h2>
 			<span class="stand kaputt">geht nicht</span>
 		</div>
-		<div class="hinweis kaputt"><p>Der Strichcode auf dem Deckel ist verwischt. Gezählt ist sie von Hand: 11 Gläser.</p></div>
+		<div class="hinweis kaputt"><p>Der Strichcode auf dem Deckel ist verwischt. Gezählt ist sie von Hand.</p></div>
+
+		<!-- LANGE WERTE. `lang` am `dt`, dann hat der Wert Platz, und am iPhone steht die Erklärung darunter. -->
+		<dl class="zahlen">
+			<div><dt class="lang">nur 11 Gläser</dt><dd>im Februar waren es noch 14</dd></div>
+			<div><dt>2 Gläser</dt><dd>davon ohne Etikett</dd></div>
+		</dl>
+	</section>
+
+	<section id="sonst">
+		<div class="titelzeile">
+			<span class="kachel" data-app="bryggers"></span>
+			<h2>Was sonst noch war</h2>
+		</div>
+
+		<!-- THEMEN. Für lange Berichte: Was eine Antwort braucht, steht oben als Abschnitt offen da, alles andere ist hier eine Zeile zum Aufklappen.
+		     Davor eine Kachel, bei mehreren Apps die von Bryggers. -->
+		<details class="thema" data-app="hus">
+			<summary><span class="kachel klein" data-app="hus"></span><span class="worte"><b>Das Licht im Flur geht früher aus</b><span class="klein">Nach zwei Minuten statt nach fünf.</span></span><span class="stand laeuft">läuft</span></summary>
+			<p>Am Abend bleibt es bei fünf Minuten, sonst steht jemand mit den Schuhen in der Hand im Dunkeln.</p>
+		</details>
+		<details class="thema" data-app="vink">
+			<summary><span class="kachel klein" data-app="vink"></span><span class="worte"><b>Der Alarm vom Kellerfenster kam doppelt</b><span class="klein">Zwei Regeln meinten dasselbe Fenster. Eine ist weg.</span></span><span class="stand fertig">fertig</span></summary>
+			<p>Geblieben ist die Regel, die auf den Regen wartet.</p>
+		</details>
 	</section>
 
 	<!-- FUSS. Woher, von wann, und wohin bei Fragen. -->

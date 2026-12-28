@@ -4,7 +4,7 @@
 
 <h1 align="center">Styleguide</h1>
 
-Wie Styr, Pleje, Vink, Hus und Kvit heißen, aussehen, sich bedienen und reden. Und wie aussieht, was von ihnen erzählt: Berichte, Bilder, READMEs.
+Wie Styr, Pleje, Vink, Hus und Kvit heißen, aussehen, sich bedienen und reden. Und wie aussieht, was von ihnen erzählt: Berichte, Bilder, READMEs. Was das für Apps sind, steht auf der [Org-Seite](https://github.com/bryggers).
 
 Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an einer Stelle. Neu sind die [Dokumente](#dokumente), die Wortmarken und die Linien im [Schaubild](#schaubilder). Zusammengetragen am 28. Dezember 2026.
 
@@ -14,6 +14,8 @@ Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an eine
 | [bryggers.css](bryggers.css) | Werte und Bausteine für Dokumente, alles in einer Datei |
 | [vorlage.html](vorlage.html) | jeder Baustein eines Dokuments einmal, zum Abschreiben |
 | [symbole/](symbole) | Symbole und Wortmarken als SVG |
+
+Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. Das von Hus ist privat, ohne Zugang dazu laufen sie nicht. Was sie bauen, liegt fertig hier.
 
 ## Das Wichtigste
 
@@ -371,11 +373,13 @@ Ein Bericht, eine Anleitung oder eine Übersicht ist keine App. Man liest von ob
 | Zustand | `<span class="stand laeuft">`: läuft, `wartet`: wartet auf dich, `fertig`, `offen`: nicht fertig, `kaputt`: geht nicht |
 | Frage | `<div class="hinweis wartet">`, erst die Frage, dann, was nach dem Ja passiert |
 | Liste | `<ul class="liste">`, als `<ol>` mit Nummern, damit „ja zu 1 und 3“ eine Antwort ist |
-| Zahlen | `<dl class="zahlen">`, untereinander, dahinter, was sie heißen |
+| Zahlen | `<dl class="zahlen">`, untereinander, dahinter, was sie heißen. Ein Wert mit mehr als neun Zeichen bekommt `class="lang"`, dann rückt die Erklärung am iPhone darunter |
 | Tabelle | `<div class="tabelle">` darum, Zahlen mit `class="zahl"`, am iPhone als Blöcke mit `class="stapelt"` |
-| Bild | `<figure class="bild iphone">`, `ipad`, `mac` oder `quadrat`, nebeneinander in `<div class="bilder">` |
+| Bild | `<figure class="bild iphone">`, `ipad`, `mac` oder `quadrat`, nebeneinander in `<div class="bilder">`. Jedes `<img>` mit `decoding="sync"`, sonst zeigt Safari beim Rollen kurz leere Rahmen |
+| Tafel | `<figure class="bild mac tafel">` mit `<div class="rolle">` um das Bild: mehrere Aufnahmen in einem. Am iPhone bleibt es 820 breit und lässt sich zur Seite schieben |
 | Diagramm | `<figure class="diagramm">` mit zwei SVG, `breit` und `schmal`. Beschriftet wird an der Linie |
 | Einzelheiten | `<details>`: Prüfung, Rückweg, alles, was man nur manchmal braucht |
+| Thema | `<details class="thema">`: in der Zeile Kachel, Titel, ein Satz und der Zustand. In einem langen Bericht steht so alles, was keine Antwort braucht. Was eine braucht, steht offen darüber |
 
 - **Zimmer sind eckig, Karten rund.** Der Kopf ist ein Zimmer: Boden in der Farbe der App, außen herum die Wand, oben ein Fenster.
 - **Das Wichtigste steht im Kopf.** Wer nur den liest, weiß Bescheid.
@@ -446,17 +450,15 @@ So ist eine README aufgebaut, die von Styr noch nicht:
 
 ## Wo die Apps noch abweichen
 
-Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Hus fehlen dazu ein paar, die es nicht braucht. Eigene Farben zählen nicht mit.
+Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Styr und Hus fehlen dazu ein paar, die sie nicht brauchen. Eigene Farben zählen nicht mit.
 
 | Wo | Was |
 |---|---|
-| **Styr** | Karten haben Rundung 18 statt 26, Blätter je nach Größe 12, 18 oder 38. Der Schalter misst 51 × 31, Überschriften über Karten stehen in Großbuchstaben |
-| **Styr** | Schriftgrößen sind feste Vielfache. Mit der größten Schrift wird der Titel dadurch 106 Punkte groß statt 60 |
-| **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`), Seiten, Blätter und Schalter also mit eigenen Kurven |
-| **Styr** | Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28 |
+| **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`), Seiten und Blätter also mit eigenen Kurven |
+| **Styr** | Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28. Mit der größten Schrift liegen im Vorrat Name und Menge übereinander |
 | **Pleje** | Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0 |
-| **Pleje, Vink, Hus, Kvit** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und der graue Text darin hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
-| **Alle** | Beim Anmelden wird der wartende Knopf blass statt grau |
+| **Pleje, Vink, Hus, Kvit** | Der graue Text im Suchfeld hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
+| **Alle** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und beim Anmelden wird der wartende Knopf blass statt grau |
 | **Alle** | Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts |
 | **Vink** | Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Beim Wischen und im Menü nach langem Drücken geht es ohne Frage |
 | **Vink, Hus** | Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29 |
@@ -465,7 +467,9 @@ Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal
 | **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`, die Töne sind eine Spur anders. Pleje, Vink und Hus benutzen daneben auch noch einzelne `--signal-…` |
 | **Kvit** | Ben heißt dort Bo |
 
-Das ist eine Liste, kein Auftrag. Die neuen Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus. Ob Styr nachzieht, ist nicht entschieden.
+Das ist eine Liste, kein Auftrag. Die Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus und seit dem 28. auch für Styr.
+
+Mit Absicht anders ist Styr am Herd: Die Zutaten eines Rezepts sind 44 hoch und haben keine Linien, denn man liest sie und tippt sie nicht an. Im Kochmodus und beim Aufnehmen eines Rezepts sind die Knöpfe 56 bis 72 hoch, wegen der nassen Finger.
 
 ## Bevor etwas dazukommt
 

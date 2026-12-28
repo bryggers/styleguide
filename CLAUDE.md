@@ -1,8 +1,9 @@
 # Styleguide von Bryggers – Projektgedächtnis (Kern)
 
 Wie Styr, Pleje, Vink, Hus und Kvit heißen, aussehen, sich bedienen und reden, und wie Dokumente darüber
-aussehen. Das Repo ist **privat**. Trotzdem kommt nichts aus einem echten Haushalt hinein: keine Namen,
-Adressen, Beträge, Hosts. In den Mustern wohnen Anna und Ben.
+aussehen. Das Repo ist seit dem 28. Dezember 2026 **öffentlich**, jeder Push ist sofort zu sehen, und kein
+Force-Push. Nichts aus einem echten Haushalt kommt hinein: keine Namen, Adressen, Beträge, Hosts. In den
+Mustern wohnen Anna und Ben.
 
 ## Benutzen
 
@@ -29,8 +30,9 @@ node werkzeug/pruefen.mjs   # Kontraste, und wo die Apps abweichen
 ```
 
 Kein Paket, kein `npm install`. Die App-Repos müssen daneben liegen (`../styr`, `../pleje`, `../vink`, `../hus`,
-`../kvit`, `../bryggers-github`), gelesen wird immer `origin/main`, vorher also dort `git fetch`. Playwright für
-`bilder.mjs` und `breiten.mjs` kommt aus einem dieser Repos.
+`../kvit`, `../bryggers-github`), gelesen wird immer `origin/main`, vorher also dort `git fetch`. Hus ist privat,
+ohne Zugang dazu laufen `bauen.mjs` und `pruefen.mjs` nicht. Playwright für `bilder.mjs` und `breiten.mjs` kommt
+aus einem dieser Repos.
 
 - **Nichts abtippen, was im Code steht.** Farben, Symbole und Stile der Muster liest der Bau aus den Apps.
 - **Eine Regel kommt erst hinein, wenn es sie gibt:** weil eine App sie schon hat oder weil sie entschieden ist.

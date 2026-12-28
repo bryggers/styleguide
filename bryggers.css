@@ -807,6 +807,17 @@ ol.liste > li:not(:has(> .nummer))::after {
 	color: var(--text-zweit);
 }
 
+/* Ist ein Wert länger als neun Zeichen („von 90 auf 12 Minuten“), bekommt sein `dt` die Klasse `lang`. Dann stehen Wert und Erklärung in
+   zwei gleich breiten Spalten, und wo dafür kein Platz ist, untereinander. */
+.zahlen:has(dt.lang) {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.zahlen:has(dt.lang) dt {
+	text-align: left;
+	white-space: normal;
+}
+
 /* ---- Tabelle: `div.tabelle` darum, damit sie am iPhone für sich rollt. Mit `stapelt` steht dort jede Zeile als Block. ---- */
 .tabelle {
 	max-width: none;
@@ -932,6 +943,26 @@ tbody th {
 .bild.quadrat {
 	--ecke: var(--radius-innen);
 	width: 480px;
+}
+
+/* Mehrere Aufnahmen in einem breiten Bild sind am iPhone zu klein zum Lesen. Mit `tafel` und einem `div.rolle` um das Bild bleibt es dort
+   820 breit und lässt sich seitlich schieben, bis an den Rand des Bildschirms. Der Punkt Rand ringsum ist für die Linie um das Bild. */
+@media screen and (max-width: 679.98px) {
+	.tafel > .rolle {
+		margin: -1px calc(-1 * var(--raum-4)) -1px -1px;
+		padding: 1px var(--raum-4) 1px 1px;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.tafel > .rolle:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.tafel > .rolle img {
+		width: 820px;
+		max-width: none;
+	}
 }
 
 figcaption {
@@ -1164,6 +1195,60 @@ details :is(.liste, .tabelle, .karte) {
 	background: var(--flaeche-tief);
 }
 
+/* In einem Feld endet die Tafel am Feld, nicht am Bildschirm. */
+details .tafel > .rolle {
+	margin-right: 0;
+	padding-right: 1px;
+}
+
+/* ---- Thema: zum Aufklappen mit Kachel, Titel, einem Satz und Zustand. Für lange Berichte: Was eine Antwort braucht, steht als Abschnitt
+   offen da, alles andere ist eine Zeile. ---- */
+.thema > summary {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	padding-block: 14px;
+	font-weight: 400;
+}
+
+.thema > summary > .worte > * {
+	display: block;
+}
+
+.thema > summary > .worte > .klein {
+	margin-top: 2px;
+}
+
+.thema > summary::after {
+	margin-left: 0;
+}
+
+/* Am iPhone rückt der Zustand unter den Satz. */
+@media (max-width: 679.98px) {
+	.thema > summary {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: start;
+		padding-inline: var(--raum-4);
+	}
+
+	.thema > summary > .stand {
+		grid-area: 2 / 2;
+		justify-self: start;
+	}
+
+	.thema > summary::after {
+		grid-area: 1 / 3;
+		margin-top: 0.4em;
+	}
+
+	.thema > :not(summary) {
+		margin-inline: var(--raum-4) !important;
+	}
+
+	.thema > .bild {
+		max-width: calc(100% - 2 * var(--raum-4));
+	}
+}
+
 /* ---- Inhalt: wohin man springen kann. Kachel, Name, Zustand. Ein langer Name bricht um und bleibt neben seiner Kachel. ---- */
 .inhalt {
 	columns: 22rem auto;
@@ -1316,7 +1401,8 @@ details :is(.liste, .tabelle, .karte) {
 	h2,
 	h3,
 	h4,
-	.titelzeile {
+	.titelzeile,
+	summary {
 		break-after: avoid;
 	}
 
@@ -1325,6 +1411,12 @@ details :is(.liste, .tabelle, .karte) {
 		overflow: visible;
 		overflow-wrap: anywhere;
 		white-space: pre-wrap;
+	}
+
+	/* Der Schatten, der sonst die Linie um ein Bild ist, bliebe beim Umbruch auf der Seite davor hängen. */
+	.bild img {
+		border: 0.6pt solid var(--linie);
+		box-shadow: none;
 	}
 
 	.bild.iphone {
@@ -1340,6 +1432,14 @@ details :is(.liste, .tabelle, .karte) {
 	details::details-content {
 		content-visibility: visible;
 		block-size: auto;
+	}
+
+	details {
+		padding-bottom: var(--raum-4);
+	}
+
+	.thema > summary {
+		grid-template-columns: auto minmax(0, 1fr) auto;
 	}
 
 	summary::after,

@@ -7,7 +7,7 @@ const BREITEN = [320, 390, 768, 1024, 1360, 1700];
 /** Was selbst rollen darf, läuft nicht quer. */
 const zu_breit = () => {
 	const rand = document.documentElement.clientWidth;
-	return [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > rand + 1 && !e.closest('.tabelle, pre'); }).slice(0, 4).map((e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? `.${e.className.split(' ')[0]}` : ''} um ${Math.round(e.getBoundingClientRect().right - rand)}`);
+	return [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > rand + 1 && !e.closest('.tabelle, .rolle, pre'); }).slice(0, 4).map((e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? `.${e.className.split(' ')[0]}` : ''} um ${Math.round(e.getBoundingClientRect().right - rand)}`);
 };
 
 const { chromium, webkit } = playwright(), funde = [];
