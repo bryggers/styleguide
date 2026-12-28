@@ -1,0 +1,1087 @@
+/* ==========================================================================
+   Werte
+   Die Namen sind die aus der app.css der Apps, damit niemand umlernen muss.
+   Anders ist der Grund: In der App liegt alles auf Grau wie in iOS, ein
+   Dokument liegt auf Papier.
+   ========================================================================== */
+
+:root {
+	color-scheme: light dark;
+
+	/* Marke: hell und dunkel gleich. Schrift darauf immer --papier. */
+	--papier: #f6eedf;
+	--tinte: #27354b;
+	--nacht: #1b2430;
+	--grund-bryggers: #2b4fb0; /* Papier darauf 6,4:1 */
+	--grund-styr: #0b6274; /* 6,0:1 */
+	--grund-pleje: #6e3b7e; /* 7,0:1 */
+	--grund-vink: #b9291c; /* 5,4:1 */
+	--grund-hus: #45546a; /* 6,7:1 */
+	--grund-kvit: #4a42b0; /* 6,8:1 */
+
+	/* Flächen, vom Grund nach vorn */
+	--flaeche-tief: #f6eedf; /* die Seite */
+	--flaeche: #fffdf8; /* Karten */
+	--flaeche-vertieft: #efe5d2; /* Code, was eingelassen ist */
+	--linie: #d5ccbd;
+	--linie-leise: #e6ddcc; /* zwischen Zeilen einer Karte */
+
+	/* Schrift */
+	--text: #27354b; /* 10,7:1 auf der Seite, 12,2:1 auf der Karte */
+	--text-zweit: #5b6576; /* 5,1:1 und 5,8:1 */
+
+	/* Farbe je App, für Schrift und Linien auf Papier und Karte */
+	--bryggers: #2b4fb0;
+	--styr: #0b6274;
+	--pleje: #6e3b7e;
+	--vink: #a3170f; /* unten im Verlauf seines Symbols */
+	--hus: #45546a;
+	--kvit: #4a42b0;
+
+	/* Schaubilder: Die Linie trägt die Farbe der App, von der es kommt. Hus nimmt das Licht aus seinem Fenster, Schiefer
+	   gliche Styr und dem Grau von außen. */
+	--linie-hus: #946900;
+	--linie-aussen: #7d8590;
+
+	/* Was gerade gilt. Nie allein: Ein Zeichen und das Wort stehen immer dabei. */
+	--gruen: #17541f;
+	--gruen-leise: #e3efdd;
+	--orange: #8a4200;
+	--orange-leise: #fbe8cf;
+	--rot: #9b1c1c;
+	--rot-leise: #fbe3de;
+	--grau: #4f596a;
+	--grau-leise: #ece4d5;
+
+	/* Abstände, Viererraster */
+	--raum-1: 4px;
+	--raum-2: 8px;
+	--raum-3: 12px;
+	--raum-4: 16px;
+	--raum-5: 24px;
+	--raum-6: 32px;
+	--raum-7: 48px;
+	--raum-8: 64px;
+	--raum-9: clamp(56px, 8vw, 96px); /* zwischen zwei Abschnitten */
+
+	/* Rundungen: Karte 26, was 8 px darin liegt 18, Kleines 8. Zimmer sind eckig, wie im Grundriss. */
+	--radius: 26px;
+	--radius-innen: 18px;
+	--radius-klein: 8px;
+	--radius-gross: 38px;
+	--radius-rund: 999px;
+
+	/* Schatten hat nur, was schwebt. Karten liegen auf und haben keinen. */
+	--schatten: 0 1px 3px rgb(39 53 75 / 0.1), 0 8px 24px rgb(39 53 75 / 0.12);
+
+	/* Schrift: außerhalb der Apps Albert Sans. Sie hat keine Tabellenziffern, Zahlen untereinander setzt die Systemschrift. */
+	--schrift: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+	--schrift-zahlen: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+	--schrift-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	/* Größen, gerechnet von 17 px, wie in den Apps */
+	--gross-titel: clamp(2.3rem, 1.25rem + 4.9vw, 4rem);
+	--titel-1: clamp(1.7rem, 1.35rem + 1.6vw, 2.3rem);
+	--titel-2: 1.3rem;
+	--titel-3: 1.06rem;
+	--vorspann: clamp(1.12rem, 1.05rem + 0.35vw, 1.27rem);
+	--koerper: 1rem;
+	--unterzeile: 0.88rem;
+	--fussnote: 0.77rem;
+
+	/* So breit wird Text, rund 68 Zeichen. Bilder, Tabellen und Karten dürfen bis an den Rand des Dokuments. */
+	--spalte: 38rem;
+	--breite: 1040px;
+
+	--akzent: var(--bryggers);
+	--grund: var(--grund-bryggers);
+
+	font-size: 106.25%; /* 17 px, wächst mit der Einstellung im Browser */
+}
+
+/* Am iPhone und iPad gilt die Textgröße aus den Einstellungen (Dynamic Type), wie in den Apps. */
+@supports (-webkit-touch-callout: none) {
+	:root {
+		font: -apple-system-body;
+	}
+}
+
+@dunkel {
+	--flaeche-tief: #1b2430;
+	--flaeche: #263243;
+	--flaeche-vertieft: #141b25;
+	--linie: #45546a;
+	--linie-leise: #36455a;
+
+	--text: #f6eedf; /* 13,6:1 auf der Seite, 11,2:1 auf der Karte */
+	--text-zweit: #b4bac4; /* 8,0:1 und 6,6:1 */
+
+	--bryggers: #9db4f5;
+	--styr: #6ccfdd;
+	--pleje: #c49ad6;
+	--vink: #ff6961;
+	--hus: #a9bdd6;
+	--kvit: #b3aef5;
+	--linie-hus: #e9c46a;
+
+	--gruen: #6fd97e;
+	--gruen-leise: #1f3a2c;
+	--orange: #ffab4d;
+	--orange-leise: #43331f;
+	--rot: #ff8a80;
+	--rot-leise: #46282c;
+	--grau: #c3c9d2;
+	--grau-leise: #33404f;
+
+	--schatten: 0 1px 3px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+
+	/* Nachts ist auch der Boden dunkel. */
+	--grund-bryggers: #17264f;
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--text-zweit: var(--text);
+		--linie: var(--text-zweit);
+		--linie-leise: var(--text-zweit);
+	}
+}
+
+/* Ein Abschnitt über eine App nimmt ihre Farbe an: Verweise, Aufzählungen und alles mit --akzent folgen. */
+[data-app='bryggers'] {
+	--akzent: var(--bryggers);
+	--grund: var(--grund-bryggers);
+}
+[data-app='styr'] {
+	--akzent: var(--styr);
+	--grund: var(--grund-styr);
+}
+[data-app='pleje'] {
+	--akzent: var(--pleje);
+	--grund: var(--grund-pleje);
+}
+[data-app='vink'] {
+	--akzent: var(--vink);
+	--grund: var(--grund-vink);
+}
+[data-app='hus'] {
+	--akzent: var(--hus);
+	--grund: var(--grund-hus);
+}
+[data-app='kvit'] {
+	--akzent: var(--kvit);
+	--grund: var(--grund-kvit);
+}
+
+/* ==========================================================================
+   Grundlagen
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-padding-top: var(--raum-5);
+}
+
+body {
+	margin: 0;
+	background: var(--flaeche-tief);
+	color: var(--text);
+	font-family: var(--schrift);
+	font-size: var(--koerper);
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Das Blatt. Alles beginnt an derselben linken Kante, Text ist schmaler als Bilder und Tabellen. */
+.dokument {
+	max-width: calc(var(--breite) + 2 * var(--raum-4));
+	margin: 0 auto;
+	padding: var(--raum-4) max(var(--raum-4), env(safe-area-inset-right)) var(--raum-8) max(var(--raum-4), env(safe-area-inset-left));
+}
+
+.dokument :is(h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote, pre, table) {
+	margin: 0;
+}
+
+.dokument :is(p, ul:not([class]), ol:not([class]), h2, h3, h4, blockquote) {
+	max-width: var(--spalte);
+}
+
+.dokument :is(p, ul:not([class]), ol:not([class]), blockquote, pre) + :is(p, ul:not([class]), ol:not([class]), blockquote, pre) {
+	margin-top: var(--raum-4);
+}
+
+/* ---- Überschriften: Albert Sans, fett, eng. Nie in Großbuchstaben. ---- */
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 700;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+h1 {
+	font-size: var(--gross-titel);
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+
+h2 {
+	font-size: var(--titel-1);
+	line-height: 1.1;
+	letter-spacing: -0.028em;
+}
+
+h3 {
+	font-size: var(--titel-2);
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+}
+
+h4 {
+	font-size: var(--titel-3);
+	line-height: 1.35;
+}
+
+p,
+li,
+dd,
+figcaption {
+	text-wrap: pretty;
+}
+
+/* Abschnitte trennt Luft, keine Linie. Über einer Überschrift ist immer mehr Platz als darunter. */
+.dokument > section {
+	margin-top: var(--raum-9);
+}
+
+:is(h2, .titelzeile) + :not(.stand) {
+	margin-top: var(--raum-4) !important;
+}
+
+:is(h3, h4) + :not(.stand) {
+	margin-top: var(--raum-2) !important;
+}
+
+.dokument * + h3 {
+	margin-top: var(--raum-7);
+}
+
+.dokument * + h4 {
+	margin-top: var(--raum-5);
+}
+
+/* Überschrift mit der Kachel der App davor */
+.titelzeile {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--raum-2) var(--raum-3);
+}
+
+.titelzeile > :is(h1, h2, h3) {
+	flex: 1 1 16rem;
+}
+
+.titelzeile > .stand {
+	margin-left: auto;
+}
+
+/* Am iPhone stehen Kachel und Zustand in einer Zeile, die Überschrift bekommt die ganze Breite darunter. */
+@media (max-width: 679.98px) {
+	.titelzeile > .stand {
+		order: 1;
+	}
+
+	.titelzeile > :is(h1, h2, h3) {
+		order: 2;
+		flex-basis: 100%;
+	}
+}
+
+.vorspann {
+	font-size: var(--vorspann);
+	line-height: 1.45;
+}
+
+.klein {
+	font-size: var(--unterzeile);
+	color: var(--text-zweit);
+}
+
+strong,
+b {
+	font-weight: 700;
+}
+
+/* ---- Verweis: im Text immer unterstrichen, Farbe allein reicht nicht. ---- */
+a {
+	color: var(--akzent);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+	a:hover {
+		text-decoration-thickness: 2px;
+	}
+}
+
+:focus-visible {
+	outline: 3px solid var(--akzent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* ---- Aufzählung im Text ---- */
+.dokument :is(ul, ol):not([class]) {
+	padding-left: 1.25em;
+}
+
+.dokument :is(ul, ol):not([class]) > li + li {
+	margin-top: var(--raum-2);
+}
+
+.dokument ul:not([class]) > li::marker {
+	color: var(--akzent);
+}
+
+.dokument ol:not([class]) > li::marker {
+	color: var(--akzent);
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   Kopf: ein Zimmer von oben
+   Boden in der Farbe der App mit ihrem Muster, außen herum die Wand, oben ein
+   Fenster, durch das Licht fällt. Dasselbe Bild wie auf der Org-Seite. Zimmer
+   haben keine runden Ecken, Karten schon.
+   ========================================================================== */
+
+.kopf {
+	--wand: 10px;
+	--lampe: 4%;
+	--sonne: 0.2;
+	/* Das Fenster sitzt zwischen 64 und 84 % der Breite, das Licht beginnt genau dort. */
+	--fenster: linear-gradient(to bottom, #1e3a86 0 2px, var(--papier) 2px 4px, #1e3a86 4px 6px, var(--papier) 6px 8px, #1e3a86 8px);
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding: clamp(28px, 5.5vw, 60px) clamp(20px, 5vw, 60px) clamp(32px, 6vw, 68px);
+	border: var(--wand) solid transparent;
+	background:
+		radial-gradient(95% 130% at 76% 0, color-mix(in oklab, var(--grund), #fff var(--lampe)), transparent 72%) padding-box,
+		linear-gradient(var(--grund), var(--grund)) padding-box,
+		var(--fenster) 80% 0 / 20% var(--wand) no-repeat border-box,
+		linear-gradient(var(--flaeche), var(--flaeche)) border-box;
+	color: var(--papier);
+}
+
+/* Petrol und Rot sind von sich aus heller, sie bekommen weniger Licht. */
+.kopf[data-app='styr'] {
+	--lampe: 2%;
+	--sonne: 0.15;
+}
+
+.kopf[data-app='vink'] {
+	--lampe: 0%;
+	--sonne: 0.1;
+}
+
+/* Der Belag, zum Fenster hin deutlicher */
+.kopf::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background-image: var(--boden);
+	opacity: 0.08;
+	-webkit-mask-image: radial-gradient(120% 150% at 76% 0, #000, rgb(0 0 0 / 0.25) 75%);
+	mask-image: radial-gradient(120% 150% at 76% 0, #000, rgb(0 0 0 / 0.25) 75%);
+}
+
+/* Drei Scheiben Licht, überlagert, sonst würde die Farbe grau. Heller darf es nicht werden: Die Schrift liegt auch darauf
+   und hat an der hellsten Stelle noch 4,5:1 (werkzeug/pruefen.mjs misst es). */
+.kopf::after {
+	--weg: -130px;
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(to bottom, rgb(255 239 200 / var(--sonne)), rgb(255 239 200 / 0.03) 88%);
+	mix-blend-mode: overlay;
+	clip-path: polygon(64% 0, 70% 0, calc(70% + var(--weg)) 100%, calc(64% + var(--weg)) 100%, 64% 0, 71% 0, 77% 0, calc(77% + var(--weg)) 100%, calc(71% + var(--weg)) 100%, 71% 0, 78% 0, 84% 0, calc(84% + var(--weg)) 100%, calc(78% + var(--weg)) 100%, 78% 0);
+}
+
+/* Wer schreibt: Zeichen, Name fett, dahinter worum es geht. */
+.absender {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0 0.5em;
+	max-width: none !important;
+	font-size: clamp(1rem, 0.85rem + 0.8vw, 1.27rem);
+	line-height: 1.3;
+}
+
+.absender .zeichen {
+	margin-right: 0.1em;
+}
+
+.kopf h1 {
+	max-width: 13em;
+	margin-top: var(--raum-4);
+}
+
+.kopf .vorspann {
+	max-width: 34rem;
+	margin-top: var(--raum-5);
+}
+
+.kopf a {
+	color: inherit;
+}
+
+.kopf :focus-visible {
+	outline-color: var(--papier);
+}
+
+/* ==========================================================================
+   Symbole
+   `<span class="kachel" data-app="styr"></span>` ist das Symbol der App,
+   `zeichen` nur die Figur daraus in Papier, für farbigen Boden.
+   ========================================================================== */
+
+.kachel,
+.zeichen {
+	display: inline-block;
+	flex: none;
+	width: var(--mass, 2.6rem);
+	height: var(--mass, 2.6rem);
+	background: var(--bild) center / 100% no-repeat;
+	vertical-align: middle;
+}
+
+.zeichen {
+	--mass: 1.9em;
+}
+
+.kachel.klein {
+	--mass: 1.75rem;
+}
+
+.kachel.gross {
+	--mass: 4rem;
+}
+
+/* ==========================================================================
+   Karte
+   Für etwas, das für sich steht. Fließtext steht auf dem Papier, nicht in
+   einer Karte, und in einer Karte liegt keine zweite.
+   ========================================================================== */
+
+.karte {
+	padding: var(--raum-5);
+	border-radius: var(--radius);
+	background: var(--flaeche);
+}
+
+.dokument * + .karte,
+.dokument * + :is(.karten, .zahlen, .bilder, .tabelle, .liste, .hinweis, details, .bild) {
+	margin-top: var(--raum-5);
+}
+
+.karten {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+	gap: var(--raum-4);
+}
+
+.karten > .karte {
+	margin-top: 0 !important;
+}
+
+/* ---- Zustand: Zeichen und Wort in einer Kapsel ---- */
+.stand {
+	--ton: var(--grau);
+	--ton-leise: var(--grau-leise);
+	--z: var(--z-offen);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px 4px 8px;
+	border-radius: var(--radius-rund);
+	background: var(--ton-leise);
+	color: var(--ton);
+	font-size: var(--unterzeile);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.stand::before {
+	content: '';
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+	background: currentColor;
+	-webkit-mask: var(--z) center / contain no-repeat;
+	mask: var(--z) center / contain no-repeat;
+}
+
+/* läuft: ist da und tut, was es soll */
+.stand.laeuft {
+	--ton: var(--gruen);
+	--ton-leise: var(--gruen-leise);
+	--z: var(--z-laeuft);
+}
+
+/* wartet auf dich: Jemand muss etwas sagen oder tun */
+.stand.wartet {
+	--ton: var(--orange);
+	--ton-leise: var(--orange-leise);
+	--z: var(--z-wartet);
+}
+
+/* fertig: liegt vor, mehr ist nicht zu tun */
+.stand.fertig {
+	--ton: var(--text);
+	--z: var(--z-fertig);
+}
+
+/* nicht fertig: offen geblieben, das ist noch kein Fehler. Ohne weitere Klasse sieht jeder Zustand so aus. */
+.stand.offen {
+	--z: var(--z-offen);
+}
+
+/* geht nicht: kaputt oder gescheitert */
+.stand.kaputt {
+	--ton: var(--rot);
+	--ton-leise: var(--rot-leise);
+	--z: var(--z-kaputt);
+}
+
+/* ---- Hinweis: ein Absatz, der auffallen soll. Mit `wartet` steht dort, was jemand entscheiden muss. ---- */
+.hinweis {
+	--ton-leise: var(--grau-leise);
+	max-width: none;
+	padding: var(--raum-4) var(--raum-5);
+	border-radius: var(--radius);
+	background: var(--ton-leise);
+}
+
+.hinweis.wartet {
+	--ton-leise: var(--orange-leise);
+}
+
+.hinweis.kaputt {
+	--ton-leise: var(--rot-leise);
+}
+
+.hinweis > .stand {
+	padding: 0;
+	margin-bottom: var(--raum-1);
+	background: none;
+}
+
+/* ---- Liste: Zeilen wie in den Apps, links worum es geht, rechts was gilt ---- */
+.liste {
+	max-width: none;
+	padding: 0;
+	list-style: none;
+	border-radius: var(--radius);
+	background: var(--flaeche);
+}
+
+.liste > li {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px var(--raum-3);
+	min-height: 52px;
+	padding: 10px var(--raum-5);
+}
+
+.liste > li + li::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: var(--raum-5);
+	right: var(--raum-5);
+	border-top: 1px solid var(--linie-leise);
+}
+
+.liste > li > :first-child:not(.kachel),
+.liste > li > .kachel + * {
+	flex: 1 1 8rem;
+	min-width: 0;
+}
+
+.liste .klein {
+	display: block;
+}
+
+.liste > li > .wert {
+	color: var(--text-zweit);
+	text-align: right;
+}
+
+/* ---- Zahlen mit Erklärung: untereinander, nicht als Kacheln ---- */
+.zahlen {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	max-width: var(--spalte);
+}
+
+.zahlen > div {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: baseline;
+	column-gap: var(--raum-4);
+	padding: var(--raum-2) 0;
+}
+
+.zahlen > div + div {
+	border-top: 1px solid var(--linie);
+}
+
+.zahlen dt {
+	font-size: var(--titel-1);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.028em;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.zahlen dd {
+	margin: 0;
+	color: var(--text-zweit);
+}
+
+/* ---- Tabelle: `div.tabelle` darum, damit sie am iPhone für sich rollt. Mit `stapelt` steht dort jede Zeile als Block. ---- */
+.tabelle {
+	max-width: none;
+	overflow-x: auto;
+	border-radius: var(--radius);
+	background: var(--flaeche);
+	-webkit-overflow-scrolling: touch;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--unterzeile);
+	line-height: 1.45;
+}
+
+th,
+td {
+	padding: 11px var(--raum-3);
+	text-align: left;
+	vertical-align: top;
+}
+
+:is(th, td):first-child {
+	padding-left: var(--raum-5);
+}
+
+:is(th, td):last-child {
+	padding-right: var(--raum-5);
+}
+
+thead th {
+	padding-top: var(--raum-4);
+	color: var(--text-zweit);
+	font-weight: 600;
+	vertical-align: bottom;
+}
+
+tbody tr {
+	border-top: 1px solid var(--linie-leise);
+}
+
+tbody th {
+	font-weight: 600;
+}
+
+/* Zahlen rechts, in der Systemschrift: Nur dort sind alle Ziffern gleich breit. */
+.zahl {
+	font-family: var(--schrift-zahlen);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+
+@media (max-width: 599.98px) {
+	table.stapelt,
+	table.stapelt :is(tbody, tr, th, td) {
+		display: block;
+	}
+
+	table.stapelt thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	table.stapelt tr {
+		padding: var(--raum-3) var(--raum-5);
+	}
+
+	table.stapelt :is(th, td) {
+		padding: 2px 0;
+		text-align: left;
+	}
+
+	table.stapelt td:empty {
+		display: none;
+	}
+
+	table.stapelt td[data-kopf]::before {
+		content: attr(data-kopf) ': ';
+		color: var(--text-zweit);
+		font-family: var(--schrift);
+	}
+}
+
+/* ==========================================================================
+   Bild mit Unterschrift
+   `iphone`, `ipad` und `mac` setzen Breite und Ecken. Was nebeneinander
+   steht, hat dasselbe Maß. Hell und dunkel gehören zusammen: <picture>.
+   ========================================================================== */
+
+.bild {
+	max-width: 100%;
+}
+
+.bild img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--ecke, var(--radius-innen));
+	box-shadow: 0 0 0 1px var(--linie);
+}
+
+.bild.iphone {
+	--ecke: 34px;
+	width: 300px;
+}
+
+.bild.ipad {
+	--ecke: var(--radius-innen);
+	width: 640px;
+}
+
+.bild.mac {
+	--ecke: 10px;
+	width: 100%;
+}
+
+figcaption {
+	max-width: var(--spalte);
+	margin-top: var(--raum-3);
+	color: var(--text-zweit);
+	font-size: var(--unterzeile);
+	line-height: 1.45;
+}
+
+.bilder {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--raum-5) var(--raum-5);
+}
+
+.bilder > .bild {
+	margin-top: 0 !important;
+}
+
+/* Zwei iPhones passen auch auf einem iPhone nebeneinander. */
+@media (max-width: 679.98px) {
+	.bilder:has(> .iphone:nth-child(2)) > .iphone {
+		--ecke: 18px;
+		width: calc((100% - var(--raum-4)) / 2);
+	}
+
+	.bilder:has(> .iphone:nth-child(2)) {
+		column-gap: var(--raum-4);
+	}
+}
+
+/* ---- Code ---- */
+code,
+kbd,
+pre {
+	font-family: var(--schrift-code);
+	font-size: 0.86em;
+}
+
+code {
+	padding: 0.12em 0.36em;
+	border-radius: 6px;
+	background: var(--flaeche-vertieft);
+	overflow-wrap: anywhere;
+}
+
+pre {
+	padding: var(--raum-4) var(--raum-5);
+	overflow-x: auto;
+	border-radius: var(--radius-innen);
+	background: var(--flaeche-vertieft);
+	line-height: 1.5;
+}
+
+pre code {
+	padding: 0;
+	background: none;
+	font-size: 1em;
+	overflow-wrap: normal;
+}
+
+/* ---- Wörtlich: Was jemand gesagt hat, in Anführungszeichen, darunter wer und wann ---- */
+blockquote {
+	font-size: var(--vorspann);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+blockquote footer {
+	margin-top: var(--raum-2);
+	color: var(--text-zweit);
+	font-size: var(--unterzeile);
+	font-weight: 400;
+}
+
+/* ---- Aufklappen: für alles, was man nur manchmal braucht ---- */
+details {
+	border-radius: var(--radius);
+	background: var(--flaeche);
+}
+
+details + details {
+	margin-top: var(--raum-2) !important;
+}
+
+summary {
+	display: flex;
+	align-items: center;
+	gap: var(--raum-3);
+	min-height: 52px;
+	padding: 10px var(--raum-5);
+	border-radius: inherit;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+	display: none;
+}
+
+summary::after {
+	content: '';
+	flex: none;
+	width: 0.85em;
+	height: 0.85em;
+	margin-left: auto;
+	background: var(--text-zweit);
+	-webkit-mask: var(--z-winkel) center / contain no-repeat;
+	mask: var(--z-winkel) center / contain no-repeat;
+	rotate: 90deg;
+}
+
+details[open] > summary::after {
+	rotate: -90deg;
+}
+
+details > :not(summary) {
+	margin-inline: var(--raum-5) !important;
+}
+
+details > :last-child:not(summary) {
+	margin-bottom: var(--raum-5);
+}
+
+/* ---- Inhalt: wohin man springen kann ---- */
+.inhalt {
+	columns: 16rem auto;
+	column-gap: var(--raum-6);
+	padding: 0;
+	list-style: none;
+}
+
+.inhalt > li {
+	break-inside: avoid;
+	border-top: 1px solid var(--linie);
+}
+
+.inhalt a {
+	display: flex;
+	align-items: center;
+	gap: var(--raum-3);
+	min-height: 44px;
+	padding: var(--raum-2) 0;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.inhalt a > .stand {
+	margin-left: auto;
+}
+
+@media (hover: hover) {
+	.inhalt a:hover {
+		color: var(--akzent);
+	}
+}
+
+/* ---- Fußzeile ---- */
+.fuss {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--raum-2) var(--raum-4);
+	margin-top: var(--raum-9);
+	padding-top: var(--raum-5);
+	border-top: 1px solid var(--linie);
+	color: var(--text-zweit);
+	font-size: var(--unterzeile);
+}
+
+.fuss p {
+	margin: 0 !important;
+}
+
+.fuss > :last-child:not(:first-child) {
+	margin-left: auto !important;
+}
+
+.nur-vorlesen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   Druck: weißes Papier, Tinte, keine Flächen. Nichts bricht mitten in einem
+   Bild, einer Karte oder einer Zeile um.
+   ========================================================================== */
+
+@media print {
+	@page {
+		margin: 16mm 15mm 18mm;
+	}
+
+	:root {
+		--flaeche-tief: #ffffff;
+		--flaeche: #ffffff;
+		--flaeche-vertieft: #f4f0e8;
+		font-size: 10.5pt;
+	}
+
+	.dokument {
+		max-width: none;
+		padding: 0;
+	}
+
+	.dokument > section {
+		margin-top: var(--raum-7);
+	}
+
+	.kopf {
+		padding: 0 0 var(--raum-5);
+		border: 0;
+		border-bottom: 2pt solid var(--grund);
+		background: none;
+		color: var(--text);
+	}
+
+	.kopf::before,
+	.kopf::after {
+		display: none;
+	}
+
+	.kopf h1 {
+		font-size: 30pt;
+	}
+
+	/* Papierfarbe auf weißem Papier sähe man nicht. */
+	.kopf .zeichen {
+		-webkit-mask: var(--bild) center / 100% no-repeat;
+		mask: var(--bild) center / 100% no-repeat;
+		background: var(--grund);
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.kachel,
+	.stand,
+	.stand::before,
+	.hinweis {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.karte,
+	.liste,
+	.tabelle,
+	details {
+		border: 0.6pt solid var(--linie);
+		overflow: visible;
+	}
+
+	.karte,
+	.bild,
+	.hinweis,
+	.zahlen > div,
+	.liste > li,
+	tr,
+	blockquote {
+		break-inside: avoid;
+	}
+
+	h2,
+	h3,
+	h4,
+	.titelzeile {
+		break-after: avoid;
+	}
+
+	.bild.iphone {
+		width: 52mm;
+	}
+
+	.bild.ipad {
+		width: 110mm;
+	}
+
+	/* Zugeklapptes steht auf dem Papier offen da. */
+	details::details-content {
+		content-visibility: visible;
+		block-size: auto;
+	}
+
+	summary::after,
+	.inhalt {
+		display: none;
+	}
+}

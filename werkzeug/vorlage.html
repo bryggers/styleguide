@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vorlage für Dokumente</title>
+<!-- Der ganze Inhalt von bryggers.css, unverändert. Sonst braucht die Seite nichts. -->
+<style>
+/* bryggers.css */
+</style>
+</head>
+<body>
+<main class="dokument">
+
+	<!-- KOPF. Einer je Dokument. `data-app` nur, wenn es allein um diese App geht, sonst weglassen. -->
+	<header class="kopf">
+		<p class="absender"><span class="zeichen" data-app="bryggers"></span><b>Bryggers</b> Bericht vom 4. Mai</p>
+		<h1>Der Filter ist gewechselt, das Tor klemmt.</h1>
+		<p class="vorspann">Die Überschrift sagt, was los ist, nicht, was das hier für ein Dokument ist. Darunter in zwei Sätzen das Wichtigste, damit niemand weiterlesen muss.</p>
+	</header>
+
+	<!-- INHALT. Erst ab fünf Abschnitten. Der Zustand rechts darf fehlen. -->
+	<section>
+		<ul class="inhalt">
+			<li><a href="#pleje"><span class="kachel klein" data-app="pleje"></span>Filter der Lüftung <span class="stand laeuft">läuft</span></a></li>
+			<li><a href="#hus"><span class="kachel klein" data-app="hus"></span>Garagentor <span class="stand wartet">wartet auf dich</span></a></li>
+			<li><a href="#kvit"><span class="kachel klein" data-app="kvit"></span>Post vom Samstag <span class="stand fertig">fertig</span></a></li>
+			<li><a href="#vink"><span class="kachel klein" data-app="vink"></span>Alarme im April <span class="stand offen">nicht fertig</span></a></li>
+			<li><a href="#styr"><span class="kachel klein" data-app="styr"></span>Kiste im Keller <span class="stand kaputt">geht nicht</span></a></li>
+		</ul>
+	</section>
+
+	<!-- ABSCHNITT ÜBER EINE APP. `data-app` färbt Verweise und Aufzählungen darin. -->
+	<section id="pleje" data-app="pleje">
+		<div class="titelzeile">
+			<span class="kachel" data-app="pleje"></span>
+			<h2>Die Lüftung hat neue Filter</h2>
+			<span class="stand laeuft">läuft</span>
+		</div>
+		<p>Fließtext steht auf dem Papier, nicht in einer Karte. Er ist höchstens 68 Zeichen breit, auch wenn daneben Platz wäre. Ein <a href="#hus">Verweis</a> ist unterstrichen, ein Befehl wie <code>npm test</code> steht in Schreibmaschinenschrift.</p>
+		<ul>
+			<li>Eine Aufzählung hat kurze Punkte, je einen Gedanken.</li>
+			<li>Reicht ein Satz, ist es keine Aufzählung.</li>
+		</ul>
+
+		<!-- ZAHLEN MIT ERKLÄRUNG. Untereinander, die Zahl rechtsbündig, dahinter, was sie heißt. -->
+		<h3>Was es gekostet hat</h3>
+		<dl class="zahlen">
+			<div><dt>38 €</dt><dd>für zwei Filter</dd></div>
+			<div><dt>12</dt><dd>Minuten Arbeit, mit Absaugen</dd></div>
+			<div><dt>184</dt><dd>Tage bis zum nächsten Mal</dd></div>
+		</dl>
+	</section>
+
+	<section id="hus" data-app="hus">
+		<div class="titelzeile">
+			<span class="kachel" data-app="hus"></span>
+			<h2>Das Garagentor bleibt auf halbem Weg stehen</h2>
+			<span class="stand wartet">wartet auf dich</span>
+		</div>
+		<p>Seit Freitag dreimal, immer beim Schließen und immer auf derselben Höhe.</p>
+
+		<!-- HINWEIS. Mit `wartet`, wenn jemand entscheiden muss: erst die Frage, dann, was danach passiert. -->
+		<div class="hinweis wartet">
+			<span class="stand wartet">Deine Entscheidung</span>
+			<p><b>Soll der Monteur kommen?</b> Nach einem Ja mache ich den Termin aus, er kostet 90 € Anfahrt.</p>
+		</div>
+
+		<!-- LISTE. Links worum es geht, rechts was gilt. -->
+		<ul class="liste">
+			<li><span>Schienen gefettet<span class="klein">Samstag, 10:15 Uhr</span></span><span class="stand fertig">fertig</span></li>
+			<li><span>Endschalter verstellt</span><span class="stand offen">nicht fertig</span></li>
+			<li><span>Batterie im Handsender</span><span class="wert">noch 81 %</span></li>
+		</ul>
+	</section>
+
+	<section id="kvit" data-app="kvit">
+		<div class="titelzeile">
+			<span class="kachel" data-app="kvit"></span>
+			<h2>Vier Briefe, eine Rechnung</h2>
+			<span class="stand fertig">fertig</span>
+		</div>
+
+		<!-- TABELLE. `stapelt` und `data-kopf` stellen am iPhone jede Zeile als Block hin. Ohne beides rollt sie quer. Zahlen bekommen `zahl`. -->
+		<div class="tabelle">
+			<table class="stapelt">
+				<thead><tr><th>Von</th><th>Worum es geht</th><th class="zahl">Betrag</th><th class="zahl">Bis</th></tr></thead>
+				<tbody>
+					<tr><th>Schornsteinfeger Voß</th><td data-kopf="Worum">Kehrung und Überprüfung</td><td class="zahl" data-kopf="Betrag">68,40 €</td><td class="zahl" data-kopf="Bis">15. Mai</td></tr>
+					<tr><th>Stadtwerke</th><td data-kopf="Worum">Abschlag wird abgebucht</td><td class="zahl" data-kopf="Betrag">114,00 €</td><td class="zahl" data-kopf="Bis">1. Juni</td></tr>
+					<tr><th>Musikschule</th><td data-kopf="Worum">Sommerkonzert, anmelden</td><td class="zahl" data-kopf="Betrag"></td><td class="zahl" data-kopf="Bis">20. Mai</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- BILDER. iPhone, iPad und Mac haben feste Breiten. Hell und dunkel gehören in ein <picture>, mit data:-Adressen, wenn die Seite allein stehen soll. -->
+		<div class="bilder">
+			<figure class="bild iphone"><img alt="Platzhalter für ein Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23f2f2f7'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%23fff'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%23fff'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Die Unterschrift sagt, was man sieht, nicht, dass es ein Bild ist.</figcaption></figure>
+			<figure class="bild iphone"><img alt="Platzhalter für ein zweites Bild vom iPhone" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 393 852'%3E%3Crect width='393' height='852' fill='%23000'/%3E%3Crect x='16' y='150' width='361' height='156' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='362' width='361' height='260' rx='26' fill='%231c1c1e'/%3E%3Crect x='16' y='776' width='361' height='58' rx='29' fill='%232c2c30'/%3E%3C/svg%3E"><figcaption>Was nebeneinander steht, ist gleich groß.</figcaption></figure>
+		</div>
+		<figure class="bild ipad"><img alt="Platzhalter für ein Bild vom iPad" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 820'%3E%3Crect width='1180' height='820' fill='%23f2f2f7'/%3E%3Crect width='240' height='820' fill='%23e9e9ef'/%3E%3Crect x='330' y='130' width='760' height='300' rx='26' fill='%23fff'/%3E%3C/svg%3E"><figcaption>Ein iPad steht allein und ist 640 Punkte breit. Ein Bild vom Mac (<code>bild mac</code>) nimmt die ganze Breite.</figcaption></figure>
+	</section>
+
+	<section id="vink" data-app="vink">
+		<div class="titelzeile">
+			<span class="kachel" data-app="vink"></span>
+			<h2>Welche Alarme niemand braucht</h2>
+			<span class="stand offen">nicht fertig</span>
+		</div>
+
+		<!-- WÖRTLICH. Der Auftrag, so wie er kam. -->
+		<blockquote>„Schau mal, was im April ständig gebimmelt hat.“<footer>Anna, 28. April, 21:40 Uhr</footer></blockquote>
+
+		<!-- KARTEN. Nur für Dinge, die für sich stehen und die man nebeneinander vergleicht. -->
+		<div class="karten">
+			<div class="karte"><h3>Gefrierschrank</h3><p>41-mal, jedes Mal nur kurz nach dem Öffnen. Die Schwelle ist zu eng.</p></div>
+			<div class="karte"><h3>Fensterkontakt Bad</h3><p>19-mal, die Batterie war leer. Seit dem Wechsel ist Ruhe.</p></div>
+		</div>
+
+		<!-- AUFKLAPPEN. Was man nur manchmal braucht: Prüfung, Rückweg, Einzelheiten. -->
+		<details>
+			<summary>Was geprüft ist und was nicht</summary>
+			<p>Geprüft ist der April. Der März fehlt noch, dafür reichten die Aufzeichnungen nicht.</p>
+			<pre><code>docker compose logs --since 24h vink</code></pre>
+		</details>
+		<details>
+			<summary>Rückweg</summary>
+			<p>Die alte Schwelle steht im Verlauf der Regel.</p>
+		</details>
+	</section>
+
+	<section id="styr" data-app="styr">
+		<div class="titelzeile">
+			<span class="kachel" data-app="styr"></span>
+			<h2>Die Kiste im Keller fehlt in Styr</h2>
+			<span class="stand kaputt">geht nicht</span>
+		</div>
+		<div class="hinweis kaputt"><p>Der Strichcode auf dem Deckel ist verwischt. Gezählt ist sie von Hand: 11 Gläser.</p></div>
+	</section>
+
+	<!-- FUSS. Woher, von wann, und wohin bei Fragen. -->
+	<footer class="fuss">
+		<span class="kachel klein" data-app="bryggers"></span>
+		<p>Bryggers, 4. Mai, 07:30 Uhr</p>
+		<p>Alles hier ist erfunden.</p>
+	</footer>
+
+</main>
+</body>
+</html>
