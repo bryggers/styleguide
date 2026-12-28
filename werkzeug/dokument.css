@@ -38,10 +38,10 @@
 	--hus: #45546a;
 	--kvit: #4a42b0;
 
-	/* Schaubilder: Die Linie trägt die Farbe der App, von der es kommt. Hus nimmt das Licht aus seinem Fenster, Schiefer
-	   gliche Styr und dem Grau von außen. */
+	/* Schaubilder: Die Linie trägt die Farbe der App, von der es kommt, Grau kommt von den anderen Programmen. Hus nimmt das Licht
+	   aus seinem Fenster, denn Schiefer gliche Styr und diesem Grau. */
 	--linie-hus: #946900;
-	--linie-aussen: #7d8590;
+	--linie-andere: #7d8590;
 
 	/* Was gerade gilt. Nie allein: Ein Zeichen und das Wort stehen immer dabei. */
 	--gruen: #17541f;
@@ -217,6 +217,11 @@ body {
 	margin-top: var(--raum-4);
 }
 
+/* Nach einem Baustein geht der Text mit demselben Abstand weiter, mit dem er davor aufhörte. */
+.dokument :is(.karte, .karten, .liste, .tabelle, .zahlen, .bild, .bilder, .diagramm, .hinweis, details) + :is(p, ul:not([class]), ol:not([class]), blockquote, pre) {
+	margin-top: var(--raum-5);
+}
+
 /* ---- Überschriften: Albert Sans, fett, eng. Nie in Großbuchstaben. ---- */
 h1,
 h2,
@@ -292,6 +297,12 @@ figcaption {
 
 .titelzeile > .stand {
 	margin-left: auto;
+}
+
+/* Geht es um mehrere Apps, stehen bis zu vier Kacheln eng beieinander, in der Reihenfolge Styr, Pleje, Vink, Hus, Kvit. Sind es mehr,
+   steht dort die von Bryggers. */
+.titelzeile > .kachel + .kachel {
+	margin-left: calc(var(--raum-1) - var(--raum-3));
 }
 
 /* Am iPhone stehen Kachel und Zustand in einer Zeile, die Überschrift bekommt die ganze Breite darunter. */
@@ -496,7 +507,7 @@ a {
 }
 
 .dokument * + .karte,
-.dokument * + :is(.karten, .zahlen, .bilder, .tabelle, .liste, .hinweis, details, .bild) {
+.dokument * + :is(.karten, .zahlen, .bilder, .tabelle, .liste, .hinweis, details, .bild, .diagramm) {
 	margin-top: var(--raum-5);
 }
 
@@ -636,6 +647,43 @@ a {
 .liste > li > .wert {
 	color: var(--text-zweit);
 	text-align: right;
+}
+
+.liste a {
+	color: inherit;
+}
+
+/* Als `ol` mit Nummer davor: für Entscheidungen, damit jemand „ja zu 1 und 3“ antworten kann. Die Nummer kommt von selbst und
+   ist orange, denn hier wartet etwas auf eine Antwort. Eine Reihenfolge ohne Frage dahinter ist eine Aufzählung im Text. */
+ol.liste {
+	counter-reset: nummer;
+}
+
+ol.liste > li {
+	counter-increment: nummer;
+}
+
+ol.liste > li:not(:has(> .nummer))::after {
+	content: counter(nummer);
+	order: -1;
+}
+
+.nummer,
+ol.liste > li:not(:has(> .nummer))::after {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: var(--radius-klein);
+	background: var(--orange-leise);
+	color: var(--orange);
+	font: 700 0.95rem var(--schrift-zahlen);
+}
+
+.liste > li > .nummer + * {
+	flex: 1 1 8rem;
+	min-width: 0;
 }
 
 /* ---- Zahlen mit Erklärung: untereinander, nicht als Kacheln ---- */
@@ -793,6 +841,12 @@ tbody th {
 	width: 100%;
 }
 
+/* Fast so hoch wie breit, etwa ein Grundriss: Über die ganze Breite würde es riesig. */
+.bild.quadrat {
+	--ecke: var(--radius-innen);
+	width: 480px;
+}
+
 figcaption {
 	max-width: var(--spalte);
 	margin-top: var(--raum-3);
@@ -821,6 +875,78 @@ figcaption {
 
 	.bilder:has(> .iphone:nth-child(2)) {
 		column-gap: var(--raum-4);
+	}
+}
+
+/* ---- Diagramm: SVG mit den Klassen netz, flaeche, linie, schwelle, punkt und wort ----
+   Eine Linie, eine Farbe. Beschriftet wird an der Linie statt in einer Legende, und keine Zahl steht ohne Einheit, auch nicht an einer
+   Achse. Gezeichnet wird zweimal: `breit` mit 1000 Einheiten und `schmal` mit 360 fürs iPhone, sonst schrumpft die Schrift mit.
+   Vorgelesen wird es als ein Satz (role="img", aria-label). */
+.diagramm svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.diagramm text {
+	fill: var(--text-zweit);
+	font: 500 13px var(--schrift-zahlen);
+	font-variant-numeric: tabular-nums;
+}
+
+.diagramm .wort {
+	fill: var(--text);
+}
+
+.diagramm .netz {
+	stroke: var(--linie);
+	stroke-width: 1;
+}
+
+.diagramm .linie {
+	fill: none;
+	stroke: var(--akzent);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.diagramm .flaeche {
+	fill: var(--akzent);
+	opacity: 0.14;
+}
+
+.diagramm .schwelle {
+	stroke: var(--text-zweit);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 5;
+}
+
+.diagramm .punkt {
+	fill: var(--akzent);
+	stroke: var(--flaeche-tief);
+	stroke-width: 2;
+}
+
+.diagramm :is(.linie, .netz, .schwelle, .punkt) {
+	vector-effect: non-scaling-stroke;
+}
+
+@media (min-width: 600px) {
+	.diagramm svg.schmal {
+		display: none;
+	}
+}
+
+@media (max-width: 599.98px) {
+	.diagramm svg.breit {
+		display: none;
+	}
+
+	/* Gibt es nur eine Fassung, ist wenigstens die Schrift noch zu lesen. */
+	.diagramm svg:not(.schmal) text {
+		font-size: 33px;
 	}
 }
 
@@ -1051,6 +1177,7 @@ details > :last-child:not(summary) {
 
 	.karte,
 	.bild,
+	.diagramm,
 	.hinweis,
 	.zahlen > div,
 	.liste > li,
@@ -1070,8 +1197,9 @@ details > :last-child:not(summary) {
 		width: 52mm;
 	}
 
-	.bild.ipad {
-		width: 110mm;
+	.bild.ipad,
+	.bild.quadrat {
+		width: 100mm;
 	}
 
 	/* Zugeklapptes steht auf dem Papier offen da. */

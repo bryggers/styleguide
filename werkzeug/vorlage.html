@@ -111,6 +111,23 @@
 		<!-- WÖRTLICH. Der Auftrag, so wie er kam. -->
 		<blockquote>„Schau mal, was im April ständig gebimmelt hat.“<footer>Anna, 28. April, 21:40 Uhr</footer></blockquote>
 
+		<!-- DIAGRAMM. Zwei Fassungen, `breit` mit 1000 Einheiten und `schmal` mit 360 fürs iPhone. Beschriftet wird am Punkt, keine Zahl ohne Einheit. -->
+		<figure class="diagramm">
+			<svg class="breit" viewBox="0 0 1000 240" role="img" aria-label="Alarme je Woche im April: 6, 14, 17 und 4.">
+				<line class="netz" x1="0" x2="1000" y1="210" y2="210"/><path class="flaeche" d="M60 157L353 87L647 60L940 175V210H60Z"/><path class="linie" d="M60 157L353 87L647 60L940 175"/>
+				<circle class="punkt" cx="60" cy="157" r="4.5"/><circle class="punkt" cx="353" cy="87" r="4.5"/><circle class="punkt" cx="647" cy="60" r="4.5"/><circle class="punkt" cx="940" cy="175" r="4.5"/>
+				<text class="wort" x="60" y="145" text-anchor="middle">6 Alarme</text><text class="wort" x="353" y="75" text-anchor="middle">14 Alarme</text><text class="wort" x="647" y="48" text-anchor="middle">17 Alarme</text><text class="wort" x="1000" y="163" text-anchor="end">4 Alarme</text>
+				<text x="60" y="234" text-anchor="middle">1. Woche</text><text x="353" y="234" text-anchor="middle">2. Woche</text><text x="647" y="234" text-anchor="middle">3. Woche</text><text x="940" y="234" text-anchor="middle">4. Woche</text>
+			</svg>
+			<svg class="schmal" viewBox="0 0 360 190" role="img" aria-label="Alarme je Woche im April: 6, 14, 17 und 4.">
+				<line class="netz" x1="0" x2="360" y1="162" y2="162"/><path class="flaeche" d="M34 122L131 70L229 50L326 136V162H34Z"/><path class="linie" d="M34 122L131 70L229 50L326 136"/>
+				<circle class="punkt" cx="34" cy="122" r="4.5"/><circle class="punkt" cx="131" cy="70" r="4.5"/><circle class="punkt" cx="229" cy="50" r="4.5"/><circle class="punkt" cx="326" cy="136" r="4.5"/>
+				<text class="wort" x="34" y="110" text-anchor="middle">6-mal</text><text class="wort" x="131" y="58" text-anchor="middle">14-mal</text><text class="wort" x="229" y="38" text-anchor="middle">17-mal</text><text class="wort" x="360" y="124" text-anchor="end">4-mal</text>
+				<text x="34" y="184" text-anchor="middle">1. Wo.</text><text x="131" y="184" text-anchor="middle">2. Wo.</text><text x="229" y="184" text-anchor="middle">3. Wo.</text><text x="326" y="184" text-anchor="middle">4. Wo.</text>
+			</svg>
+			<figcaption>In der dritten Woche stand der Gefrierschrank oft offen, wegen der Erdbeeren.</figcaption>
+		</figure>
+
 		<!-- KARTEN. Nur für Dinge, die für sich stehen und die man nebeneinander vergleicht. -->
 		<div class="karten">
 			<div class="karte"><h3>Gefrierschrank</h3><p>41-mal, jedes Mal nur kurz nach dem Öffnen. Die Schwelle ist zu eng.</p></div>
@@ -127,6 +144,20 @@
 			<summary>Rückweg</summary>
 			<p>Die alte Schwelle steht im Verlauf der Regel.</p>
 		</details>
+	</section>
+
+	<section id="entscheidungen">
+		<!-- MEHRERE APPS. Bis zu vier Kacheln vor einer Überschrift, sonst die von Bryggers. -->
+		<div class="titelzeile">
+			<span class="kachel" data-app="pleje"></span><span class="kachel" data-app="vink"></span>
+			<h2>Zwei Fragen an dich</h2>
+		</div>
+		<!-- NUMMERIERTE LISTE. `ol` statt `ul`, die Nummern kommen von selbst. -->
+		<ol class="liste">
+			<li><span>Soll Vink beim Gefrierschrank erst nach zehn Minuten rufen?<span class="klein">Dann hätte es im April dreimal gerufen statt 41-mal.</span></span></li>
+			<li><span>Soll Pleje an den Filter schon im Oktober erinnern?<span class="klein">Er kommt aus dem Versand und braucht eine Woche.</span></span></li>
+		</ol>
+		<p>„Ja zu 1“ reicht als Antwort.</p>
 	</section>
 
 	<section id="styr" data-app="styr">
