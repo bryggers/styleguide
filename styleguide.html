@@ -1691,11 +1691,20 @@ details :is(.liste, .tabelle, .karte) {
 	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.35);
 }
 
-/* `--orange` bräche am iPhone sonst hinter den Strichen um. So rückt es als Ganzes in die nächste Zeile und bricht nur, wenn es länger ist als sie. */
+/* Ein Name aus dem Code bleibt in einer Zeile, `--orange` bräche sonst hinter den Strichen um. Erst wenn die Schrift so groß ist, dass er nicht
+   mehr hineinpasst, darf er brechen. */
+.dokument > section {
+	container-type: inline-size;
+}
+
 code.kurz {
-	display: inline-block;
-	max-width: 100%;
-	margin-block: -0.12em;
+	white-space: nowrap;
+}
+
+@container (max-width: 15rem) {
+	code.kurz {
+		white-space: normal;
+	}
 }
 
 /* ---- Checkliste ---- */
