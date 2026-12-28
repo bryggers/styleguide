@@ -1107,9 +1107,9 @@ details :is(.liste, .tabelle, .karte) {
 	background: var(--flaeche-tief);
 }
 
-/* ---- Inhalt: wohin man springen kann ---- */
+/* ---- Inhalt: wohin man springen kann. Kachel, Name, Zustand. Ein langer Name bricht um und bleibt neben seiner Kachel. ---- */
 .inhalt {
-	columns: 16rem auto;
+	columns: 22rem auto;
 	column-gap: var(--raum-6);
 	padding: 0;
 	list-style: none;
@@ -1118,21 +1118,27 @@ details :is(.liste, .tabelle, .karte) {
 .inhalt > li {
 	break-inside: avoid;
 	border-top: 1px solid var(--linie);
+	container-type: inline-size;
 }
 
 .inhalt a {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
 	gap: var(--raum-1) var(--raum-3);
 	min-height: 44px;
 	padding: var(--raum-2) 0;
 	color: var(--text);
+	line-height: 1.35;
 	text-decoration: none;
 }
 
-.inhalt a > .stand {
-	margin-left: auto;
+/* Schmal oder mit großer Schrift steht der Zustand unter dem Namen. */
+@container (max-width: 17rem) {
+	.inhalt a > .stand {
+		grid-column: 2;
+		justify-self: start;
+	}
 }
 
 @media (hover: hover) {
