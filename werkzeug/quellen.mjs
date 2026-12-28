@@ -107,10 +107,11 @@ export function zeichensatz(app) {
 	const s = t.slice(t.indexOf('= {', t.indexOf('export const SYMBOLE')) + 2);
 	return Function(`return ${s.slice(0, s.search(/\n\} (satisfies|as const)/) + 2)}`)();
 }
-/** Ein Zeichen als SVG im Raster 56 × 56, so wie Symbol.svelte es zeichnet. */
+/** Ein Zeichen als SVG im Raster 56 × 56, so wie Symbol.svelte es zeichnet. In Hus besteht es manchmal aus mehreren Teilen. */
 export function zeichen56(eintrag, gefuellt = false, attribute = '') {
-	const roh = (gefuellt && eintrag.gefuellt) || eintrag.strich, p = typeof roh === 'string' ? { d: roh } : roh;
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"${attribute}><path d="${p.d}"${p.umriss ? ` fill="none" stroke="currentColor" stroke-width="${p.umriss}" stroke-linejoin="round"` : ' fill="currentColor"'}${p.gerade ? ' fill-rule="evenodd"' : ''}${p.versatz ? ` transform="translate(${p.versatz.join(' ')})"` : ''}/></svg>`;
+	const teile = [(gefuellt && eintrag.gefuellt) || eintrag.strich].flat().map((t) => (typeof t === 'string' ? { d: t } : t));
+	const pfad = (p) => `<path d="${p.d}"${p.umriss ? ` fill="none" stroke="currentColor" stroke-width="${p.umriss}" stroke-linejoin="round" stroke-linecap="round"` : ' fill="currentColor"'}${p.gerade ? ' fill-rule="evenodd"' : ''}${p.versatz ? ` transform="translate(${p.versatz.join(' ')})"` : ''}/>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"${attribute}>${teile.map(pfad).join('')}</svg>`;
 }
 
 export const als_url = (svg) => `url("data:image/svg+xml,${svg.replaceAll('"', "'").replaceAll('%', '%25').replaceAll('#', '%23').replaceAll('<', '%3C').replaceAll('>', '%3E')}")`;

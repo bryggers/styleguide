@@ -2,9 +2,12 @@
 //   bryggers.css   Werte, Dokument-Bausteine, Symbole und Schrift in einer Datei
 //   symbole/       Symbole der fünf Apps und von Bryggers, dazu die Wortmarken
 //   vorlage.html   jeder Baustein einmal, zum Abschreiben
+//   styleguide.html  README.md als Seite, mit lebenden Mustern statt der Bilder. Die Bilder macht danach werkzeug/bilder.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { APPS, GRUND, HIER, NAME, PAPIER, WURZEL, als_url, symbol_svg, zeichen56, zeichen_svg, zeichensatz } from './quellen.mjs';
-import { WORTE, UPM, VERSAL } from './wortmarken.mjs';
+import { muster } from './muster.mjs';
+import { APPS, HIER, NAME, PAPIER, WURZEL, als_url, symbol_svg, zeichen56, zeichen_svg, zeichensatz } from './quellen.mjs';
+import { seite } from './seite.mjs';
+import { VERSAL, WORTE } from './wortmarken.mjs';
 
 const ALLE = ['bryggers', ...APPS];
 const lies = (n) => readFileSync(`${HIER}/${n}`, 'utf8');
@@ -102,4 +105,5 @@ schreib('bryggers.css', css);
 /* ---- vorlage.html ---- */
 schreib('vorlage.html', lies('vorlage.html').replace('/* bryggers.css */', () => css));
 
-export { GRUND, UPM };
+/* ---- styleguide.html ---- */
+schreib('styleguide.html', seite(css, muster({ wortmarke, BODEN })));
