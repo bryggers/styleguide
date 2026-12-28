@@ -67,7 +67,7 @@ Ein Symbol ist eine helle Figur auf einer eigenen Farbe. Flach, ohne Schrift, Sc
 | `vink-rund.svg` | mit runden Ecken (22,5 von 100), für READMEs, Dokumente und alles, wo sonst niemand rundet |
 | `wortmarke-vink.svg` | Kachel und Name nebeneinander. Im Dunkeln wird der Name von selbst hell |
 
-- **Größe:** 88 über einer README, 44 vor einer Überschrift, 30 bis 40 in einer Liste. Kleiner als 29 nur, wenn der Name gleich daneben steht. Was nebeneinander steht, ist gleich groß.
+- **Größe:** 88 über einer README, 44 vor einer Überschrift, 30 bis 40 in einer Liste. Kleiner als 29 nur neben Schrift. Was nebeneinander steht, ist gleich groß.
 - **Luft:** ringsum eine Viertelkachel. So weit steht in der Wortmarke auch der Name weg.
 - **Auf farbigem Boden** steht die Figur ohne Kachel, in Papier, daneben fett der Name.
 - **Lassen:** umfärben, drehen, Schatten oder Rand dazu, zwei Symbole zu einem bauen, den Namen in einer anderen Schrift setzen, die Figur ohne Kachel auf Weiß stellen.
@@ -97,15 +97,15 @@ In der App ist Vink grau, denn Rot, Orange, Blau und Grün gehören dort den Ala
 
 Die Farbe steht am gewählten Bereich, an Knöpfen, Haken und Verweisen. **Kräftig gefüllt ist nur, was gewählt ist oder als Nächstes kommt,** also ein Hauptknopf je Ansicht. Alles andere bleibt grau. Nur Pleje gibt jeder Geräteart ein farbiges Kästchen, so wie iOS in seinen Einstellungen. Daran erkennt man sie wieder, eine Meldung ist das nicht.
 
-Auseinanderhalten kann die fünf nicht jeder: Mit Rot-Grün-Schwäche sehen Styr, Pleje und Hus fast gleich aus, Bryggers und Kvit auch. Deshalb steht neben der Farbe immer das Zeichen oder der Name.
+Auseinanderhalten kann die fünf nicht jeder: Wer kein Grün sieht, hält Styr, Pleje und Hus leicht für dieselbe Farbe, Bryggers und Kvit auch. Deshalb steht neben der Farbe immer das Zeichen oder der Name.
 
 ### Was Farben heißen
 
 | | Styr | Pleje | Vink | Hus | Kvit |
 |---|---|---|---|---|---|
-| **Rot** | alle, abgelaufen | überfällig, leer | kritisch | klemmt | überfällig |
-| **Orange** | geht zur Neige | diese Woche, bald leer | Warnung | steht offen | zu tun |
-| **Grün** | genug da | voll, erledigt | behoben | alles zu | stimmt |
+| **Rot** | alle, abgelaufen | überfällig, leer | kritisch | Störung | überfällig |
+| **Orange** | geht zur Neige | diese Woche, bald leer | Warnung | offen, sitzt fest | zu tun |
+| **Grün** | genug da | noch genug, erledigt | behoben | alles zu | stimmt |
 | **Blau** | | | Hinweis | | |
 | **Indigo** | | später | stumm | | |
 | **Gelb** | | | | Licht | Textmarker, nur auf Papier |
@@ -216,9 +216,9 @@ Nüchtern, trocken, kurz. Hauptsätze, die sagen, was ist. Zahlen statt Adjektiv
 | ab 768 × 500 | Seitenleiste, 84 breit, Zeichen und kleiner Name |
 | ab 1100 | Seitenleiste, 240 breit, mit Namen, einklappbar. Daneben ist Platz für Liste und Inhalt zugleich |
 
-**Blätter** kommen unter 768 Breite von unten, darüber stehen sie in der Mitte. Nur die Einstellungen fahren am iPhone von oben herein, wo das Profilbild sitzt. In Hus sind sie eine Seite.
+**Blätter** kommen im schmalen Fenster von unten, ab 768 Breite stehen die meisten in der Mitte. Die Einstellungen fahren von oben herein, wo das Profilbild sitzt. Neben der Seitenleiste und in Hus sind sie eine Seite.
 
-Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneinandersteht: in Hus bis 1180, beim Beleg in Kvit bis 1080. Es zählt der Platz, nicht das Gerät: Ein schmales Fenster am Mac sieht aus wie ein iPhone.
+Der Inhalt wird höchstens 720 breit, samt Rand, in Styr 44 rem. Mehr bekommt nur, was nebeneinandersteht: in Hus bis 1180, beim Beleg in Kvit bis 1080. Es zählt der Platz, nicht das Gerät: Ein schmales Fenster am Mac sieht aus wie ein iPhone.
 
 ## Bausteine
 
@@ -235,14 +235,14 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneina
 | **Überschrift** | `.gruppe > h2`, `.kopf` | Grau über Einstellungen, in Textfarbe über Inhalten. Eine Zahl daneben ist grau und nicht fett |
 | **Hauptknopf** | `--akzent-voll` | Einer je Ansicht, gefüllt. Der zweite Weg daneben ist getönt |
 | **Knopf in der Zeile** | `.kapselknopf`, `.pille` | Ein Wort, das sagt, was passiert: „Bestellt“, „Schließen“ |
-| **Schalter** | `Schalter.svelte` | Gilt in den Einstellungen sofort. Klappt es nicht, springt er zurück. In einem Formular gilt er mit „Sichern“ |
+| **Schalter** | `Schalter.svelte` | Gilt in den Einstellungen sofort. Klappt es nicht, springt er zurück. Unter den Eingaben eines Blatts gilt er mit „Sichern“ |
 | **Umschalter** | `.segmente` | Zwei bis fünf gleichrangige Ansichten, alle Felder gleich breit |
 | **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. ⌘F springt hinein |
 | **Band** | `.band` | Oben auf der Seite, solange etwas nicht stimmt, etwa ohne Verbindung |
-| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt 3 Sekunden, mit „Rückgängig“ mindestens 6, mit „Ansehen“ 10 |
-| **Blatt** | `Formblatt.svelte` | „Abbrechen“ links, „Sichern“ rechts und grau, bis sich etwas geändert hat. Beginnt es mit Schreiben, ist die Tastatur gleich offen |
+| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt gewöhnlich 3 Sekunden, mit „Rückgängig“ 6, mit „Ansehen“ 10 |
+| **Blatt** | `Formblatt.svelte` | „Abbrechen“ links, „Sichern“ rechts und grau, bis sich etwas geändert hat. Mit `tippen` ist die Tastatur gleich offen |
 | **Aktionsblatt** | `Aktionsblatt.svelte` | Die Frage, wo es kein Rückgängig gibt, oder die Wahl zwischen mehreren Wegen. Rot, was zerstört, „Abbrechen“ fett und für sich |
-| **Wischen** | `Wischzeile.svelte` | Nach links: löschen, erledigen, stummschalten. Nach rechts: was dazukommt. Über die Hälfte gezogen, gilt es beim Loslassen, bei zwei Knöpfen ab 65 % |
+| **Wischen** | `Wischzeile.svelte` | Nach links: löschen, erledigen, stummschalten. Nach rechts: was dazukommt. Ab der Hälfte gilt es beim Loslassen, bei zwei Knöpfen auf einer Seite ab 65 % |
 | **Leere Ansicht** | `Leer.svelte` | Zeichen, Titel, ein Satz. Mit Haken ist es eine gute Nachricht |
 | **Zeichen** | `Symbol.svelte` | Framework7 Icons und Eigenes in derselben Strichstärke, eingetragen in `werkzeuge/symbole.ts`. Am gewählten Bereich gefüllt, sonst als Strich. In die Seite selbst gezeichnet wird nur, was kein Zeichen ist: der große Haken, ein Ring, der GiroCode |
 | **Profilbild** | `Plakette.svelte` | Das Foto, sonst der erste Buchstabe auf der Farbe der App. In Styr hat jede Person ihre eigene |
@@ -264,7 +264,7 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneina
 
 - **Bewegt wird nur, was sich ändert.** Zwischen den Bereichen springt die Ansicht, wie in iOS.
 - **Der Finger führt.** Was er zieht, folgt ihm sofort und lässt sich unterwegs wieder greifen.
-- **Bei „Bewegung reduzieren“** ist alles gleich am Ziel. Nur der Kringel dreht sich weiter, langsamer.
+- **Bei „Bewegung reduzieren“** fährt nichts. Blätter blenden ein und aus, der Kringel dreht sich langsamer.
 - **Der spürbare Tick** kommt, wo etwas umspringt oder abgehakt wird. Nie beim Blättern, Rollen oder Schreiben.
 - **Eine Geste ist eine Zugabe.** Dasselbe geht immer auch als Knopf, mit der Tastatur oder als Regler für VoiceOver.
 
@@ -299,8 +299,8 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneina
 | nichts zu tun | eine gute Nachricht mit Haken: „Alles gepflegt“, „Nichts offen“ |
 | noch nichts angelegt | womit man anfängt, mit Knopf |
 | nichts gefunden | „Keine Treffer“ und wonach gesucht wurde, in einer Zeile kurz „Nichts gefunden“ |
-| es dauert | das Alte bleibt stehen, nach 0,8 Sekunden dreht sich ein Kringel |
-| kein Netz | was zuletzt da stand. Nichts springt, nichts Getipptes geht verloren. Wer die App erst dann öffnet, liest „Keine Verbindung“, nur Styr hat sich die Einkaufsliste gemerkt |
+| es dauert | das Alte bleibt stehen. Beim Seitenwechsel dreht sich nach 0,8 Sekunden ein Kringel, in einer Zeile schon nach 0,3 |
+| kein Netz | die Seite, wie sie war. Was sich nicht mehr belegen lässt, gilt als ungeprüft. Nichts springt, nichts Getipptes geht verloren. Wer die App erst dann öffnet, liest „Keine Verbindung“, nur Styr hat sich die Einkaufsliste gemerkt |
 | die Antwort bleibt aus | dass es unklar ist. Der Knopf ruht, bis die Liste wieder stimmt, sonst entsteht dasselbe zweimal |
 | eine Quelle schweigt | „Stand unbekannt“ oder „wird geprüft …“, nie der alte Stand als wahr |
 | etwas ist abgehakt, stumm oder gelöscht | sofort, darunter „Rückgängig“ |
@@ -324,8 +324,8 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneina
 
 ## Für alle
 
-- **Große Schrift:** Bis zur größten Stufe (AX5) bricht der Inhalt um, statt abzuschneiden, und der Wert rückt unter den Text. Nur Namen in Leisten und engen Kacheln dürfen mit … enden.
-- **VoiceOver:** Eine Zeile ist ein Satz. Je Handgriff gibt es eine Ansage, und angesagt wird nur, was belegt ist. Verschwindet eine Zeile, geht der Fokus zur nächsten oder zur Überschrift, nie auf einen Knopf. Sonst setzt der nächste Doppeltipp ein Tor in Bewegung.
+- **Große Schrift:** Bis zur größten Stufe (AX5) bricht der Inhalt um, statt abzuschneiden, und der Wert rückt unter den Text. Nur Namen in Leisten und engen Kacheln und lange Adressen dürfen mit … enden.
+- **VoiceOver:** Eine Zeile ist ein Satz. Je Handgriff gibt es eine Ansage, und angesagt wird nur, was belegt ist. Verschwindet eine Zeile, geht der Fokus zur nächsten, sonst zur vorigen, zuletzt zur Überschrift. In Hus und Vink nie auf einen Knopf, sonst setzt der nächste Doppeltipp ein Tor in Bewegung.
 - **Tastatur:** ⌘ mit einer Zahl wechselt den Bereich, ⌘F springt in die Suche, Esc schließt. Außer in Styr reicht die Zahl allein. Der Fokus hat einen Ring von 3 Punkten, aber nur nach der Tastatur, nicht nach einem Tipp.
 - **Ein Knopf, der wartet,** bekommt `aria-disabled` und nicht `disabled`. Sonst verliert er den Fokus, und VoiceOver beginnt von vorn.
 
@@ -429,7 +429,7 @@ Die Farbe sagt, **von wem etwas kommt.** Grau kommt von den anderen Programmen: 
 So ist eine README aufgebaut, die von Styr noch nicht:
 
 1. Symbol (88 breit) und Name in der Mitte.
-2. „*Vink* ist Dänisch und heißt Wink oder Hinweis.“ Danach in zwei Sätzen, was die App tut und was nicht, und dass sie kein fertiges Produkt ist.
+2. „*Vink* ist Dänisch und heißt Wink oder Hinweis.“ Danach in wenigen Sätzen, was die App tut und was nicht, und dass sie kein fertiges Produkt ist.
 3. Eine Reihe mit vier oder fünf Aufnahmen, je 150 breit, hell und dunkel, darunter, was man sieht.
 4. Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“. Kvit hat zwei.
 5. „Und sonst“, „Was man braucht“, „Installieren“.
@@ -443,23 +443,23 @@ So ist eine README aufgebaut, die von Styr noch nicht:
 
 ## Wo die Apps noch abweichen
 
-Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. Vink und Kvit stimmen bis auf die Kästchen mit Pleje überein, in Hus fehlen dazu ein paar Werte, die es nicht braucht.
+Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Hus fehlen dazu ein paar, die es nicht braucht. Eigene Farben zählen nicht mit.
 
 | Wo | Was |
 |---|---|
 | **Styr** | Karten haben Rundung 18 statt 26, Blätter je nach Größe 12, 18 oder 38. Der Schalter misst 51 × 31, Überschriften über Karten stehen in Großbuchstaben |
 | **Styr** | Schriftgrößen sind feste Vielfache. Mit der größten Schrift wird der Titel dadurch 106 Punkte groß statt 60 |
 | **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`), Seiten, Blätter und Schalter also mit eigenen Kurven |
-| **Styr** | Am iPhone quer steht schon die Seitenleiste da. In engen Zeilen ist eine Trefffläche nur 28 × 28 |
+| **Styr** | Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28 |
 | **Pleje** | Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0 |
 | **Pleje, Vink, Hus, Kvit** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und der graue Text darin hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
 | **Alle** | Beim Anmelden wird der wartende Knopf blass statt grau |
-| **Alle** | Der Hauptknopf ist im Dunkeln nicht überall gleich: auf Seiten kräftig mit weißer Schrift, in Blättern und beim Anmelden hell mit dunkler |
-| **Vink** | Vor dem Aufheben einer Stummschaltung kommt eine Frage, obwohl es danach „Rückgängig“ gibt |
+| **Alle** | Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts |
+| **Vink** | Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Wischen und langes Drücken tun es ohne Frage |
 | **Vink, Hus** | Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29 |
 | **Pleje, Hus** | Der Knopf in der Zeile heißt einmal `.kapselknopf` und ist getönt, einmal `.pille` und ist grau |
 | **Pleje** | Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt |
-| **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`. Die Töne sind eine Spur anders |
+| **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`, die Töne sind eine Spur anders. Pleje, Vink und Hus benutzen daneben auch noch einzelne `--signal-…` |
 | **Kvit** | Ben heißt dort Bo |
 
 Das ist eine Liste, kein Auftrag. Die neuen Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus. Ob Styr nachzieht, ist nicht entschieden.
