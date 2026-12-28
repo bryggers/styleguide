@@ -8,7 +8,8 @@ Der Styleguide steht unter der **GNU Affero General Public License 3.0 oder spä
 | Schrift in `bryggers.css` und `werkzeug/schrift/` | [Albert Sans](https://github.com/usted/Albert-Sans), © 2021 The Albert Sans Project Authors, SIL Open Font License 1.1. Hier nur die lateinischen Zeichen in den Stärken 400 bis 700. Der ganze Text steht in [werkzeug/schrift/OFL.txt](werkzeug/schrift/OFL.txt) |
 | Zeichen für Zustände in `bryggers.css`, Zeichen in den Mustern | [Framework7 Icons](https://github.com/framework7io/framework7-icons) v5, © 2016 Vladimir Kharlampidi, MIT. Einige der Zeichen aus Hus sind selbst gezeichnet |
 
-Wer `bryggers.css` weitergibt, gibt beides mit. Der Hinweis oben in der Datei bleibt deshalb stehen.
+Wer `bryggers.css` weitergibt, auch in einem fertigen Dokument, gibt beides mit. Die Texte stehen deshalb am Ende der Datei
+und bleiben dort.
 
 ## Framework7 Icons
 

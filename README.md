@@ -15,7 +15,7 @@ Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an eine
 | [vorlage.html](vorlage.html) | jeder Baustein eines Dokuments einmal, zum Abschreiben |
 | [symbole/](symbole) | Symbole und Wortmarken als SVG |
 
-Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. Das von Hus ist privat, ohne Zugang dazu laufen sie nicht. Was sie bauen, liegt fertig hier.
+Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. Das von Hus ist privat, ohne Zugang dazu laufen `bauen.mjs` und `pruefen.mjs` nicht. Was sie bauen, liegt fertig hier.
 
 ## Das Wichtigste
 
@@ -50,7 +50,7 @@ Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. D
 - **Ein Name** ist ein kurzes dänisches Wort, drei bis fünf Buchstaben. Es passt zur Aufgabe und lässt sich auf Deutsch aussprechen, ohne dass jemand fragt.
 - Im Text steht er groß („Vink“), in der Technik klein (`vink`): Adresse, Ordner, Container, Datenbank, Metriken.
 - **Mehr als fünf Bereiche** bekommt keine App. Die Einstellungen hängen am Profilbild, sie sind kein Bereich. Die Suche in Kvit ist auch keiner: Am iPhone sitzt sie als runder Knopf neben der Leiste.
-- Styr hat eine eigene Org, gehört aber dazu. Klap wohnt woanders.
+- Styr hat eine eigene Org, gehört aber dazu. Klap, die App für eine Flipdot-Tafel, wohnt woanders.
 
 ## Name und Zeichen
 

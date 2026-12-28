@@ -51,6 +51,9 @@ const Z = {
 };
 
 /* ---- bryggers.css ---- */
+/** Die ganzen Texte, nicht nur ein Verweis: Ein Bericht reist ohne LIZENZEN.md. */
+const lizenzen = [lies('schrift/OFL.txt'), readFileSync(`${WURZEL}/LIZENZEN.md`, 'utf8').split('## Framework7 Icons')[1].replace(/^/, 'Framework7 Icons')].map((t) => t.trim()).join('\n\n\n');
+if (!/SIL OPEN FONT LICENSE/.test(lizenzen) || !/Vladimir Kharlampidi[\s\S]*WARRANTY/.test(lizenzen) || lizenzen.includes('*/')) throw new Error('Die Lizenztexte fehlen oder beenden den Kommentar.');
 /** `@dunkel { … }` gilt nach dem Gerät und auf Wunsch fest (`<html data-licht="dunkel">`). Gedruckt wird immer hell. */
 const dunkel = (css) => css.replace(/@dunkel \{([\s\S]*?)\n\}/, (_, w) => `/* Dunkel nach dem Gerät. Fest hell oder dunkel: <html data-licht="hell"> oder "dunkel". Gedruckt wird immer hell. */
 @media screen and (prefers-color-scheme: dark) {
@@ -80,8 +83,9 @@ const css = `/*
  * Unverändert in ein <style> legen, es lädt nichts nach. Der Text kommt in <main class="dokument">, wie das geht, zeigt vorlage.html.
  * Die Regeln dazu stehen in README.md, Kapitel „Dokumente“.
  *
- * Schrift: Albert Sans, © 2021 The Albert Sans Project Authors, SIL Open Font License 1.1, hier nur die lateinischen Zeichen.
- * Zeichen: Framework7 Icons, © 2016 Vladimir Kharlampidi, MIT. Beide Lizenztexte: LIZENZEN.md. Alles andere AGPL-3.0-or-later.
+ * Schrift: Albert Sans, © 2021 The Albert Sans Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org), hier nur die lateinischen Zeichen.
+ * Zeichen: Framework7 Icons, © 2016 Vladimir Kharlampidi, MIT. Alles andere AGPL-3.0-or-later.
+ * Beide Lizenztexte stehen ganz unten und bleiben dort, auch in einem fertigen Dokument.
  */
 
 ${dunkel(lies('dokument.css')).trim()}
@@ -99,6 +103,13 @@ ${bilder}
 	font-display: block;
 	src: url(data:font/woff2;base64,${readFileSync(`${HIER}/schrift/AlbertSans.woff2`).toString('base64')}) format('woff2');
 }
+
+/* ==========================================================================
+   Lizenzen von Schrift und Zeichen
+   Wer diese Datei weitergibt, auch in einem Dokument, gibt die Texte mit.
+
+${lizenzen}
+   ========================================================================== */
 `;
 schreib('bryggers.css', css);
 
