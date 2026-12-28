@@ -12,7 +12,7 @@ function satz(t) {
 	return sicher(t.replace(/`([^`]+)`/g, (_, c) => `\u0001${code.push(c) - 1}\u0001`))
 		.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')
 		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
-		.replace(/\u0001(\d+)\u0001/g, (_, i) => (/^#[0-9A-F]{6}$/.test(code[i]) ? `<button type="button" class="farbe" style="--f:${code[i]}" data-wert="${code[i]}">${code[i]}</button>` : `<code>${sicher(code[i])}</code>`));
+		.replace(/\u0001(\d+)\u0001/g, (_, i) => (/^#[0-9A-F]{6}$/.test(code[i]) ? `<button type="button" class="farbe" style="--f:${code[i]}" data-wert="${code[i]}">${code[i]}</button>` : `<code${code[i].length <= 24 && !/\s/.test(code[i]) ? ' class="kurz"' : ''}>${sicher(code[i])}</code>`));
 }
 
 /** So viel Markdown, wie die README benutzt: Überschriften, Absätze, Listen, Tabellen, Bilder. */

@@ -3,7 +3,7 @@
 // Ausgang 1 nur, wenn ein Kontrast nicht reicht. Abweichungen sind Auskunft: Was davon in Ordnung ist, steht in README.md.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { APPS, HIER, NAME, PAPIER, datei, dateien, stand, werte } from './quellen.mjs';
+import { APPS, GRUND, HIER, NAME, PAPIER, datei, dateien, stand, werte } from './quellen.mjs';
 
 const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const hell = (h) => { const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16))); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -12,7 +12,24 @@ export const kontrast = (a, b) => { const [x, y] = [hell(a), hell(b)].sort((p, q
 /** Referenz ist Pleje: Von dort sind die gemeinsamen Bausteine in die anderen Apps gewandert. */
 const REFERENZ = 'pleje';
 /** Darf in jeder App anders sein: die eigene Farbe und was nur eine App kennt. */
-const EIGEN = /^--(akzent|text-auf-akzent|schwere|stumm|signal|licht|auf-licht|leiste|offen|sonne|netz|einspeisung|rot|orange|gut|marker|zimmer|kaestchen|ab-)/;
+const EIGEN = /^--(akzent|text-auf-akzent|schwere|stumm|signal|licht|auf-licht|leiste|offen|sonne|netz|einspeisung|rot|orange|gut|marker|zimmer|ab-)/;
+
+/** Wie eine Farbe mit Grün- und mit Rotblindheit aussieht (Machado, Oliveira, Fernandes 2009, volle Stärke), auf linearem RGB. */
+const BLIND = {
+	Grünblind: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+	Rotblind: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]
+};
+const oklab = ([r, g, b]) => {
+	const [l, m, s] = [0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b, 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b, 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b].map(Math.cbrt);
+	return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+};
+/** Abstand zweier Farben in OKLab, mal 100. Unter 4 hält man sie nebeneinander leicht für dieselbe. */
+const abstand = (a, b, blind) => {
+	const [x, y] = [a, b].map((h) => { const c = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16))); return oklab(blind ? blind.map((z) => Math.min(1, Math.max(0, z[0] * c[0] + z[1] * c[1] + z[2] * c[2]))) : c); });
+	return 100 * Math.hypot(...x.map((v, i) => v - y[i]));
+};
+/** Worauf beim Wischen weiße Schrift steht. */
+const WISCHEN = ['--signal-gut-flaeche', '--stumm', '--akzent-voll', '--zerstoerend'];
 
 if (process.argv[1]?.endsWith('pruefen.mjs')) {
 	const W = Object.fromEntries(APPS.map((a) => [a, werte(a)]));
@@ -46,6 +63,22 @@ if (process.argv[1]?.endsWith('pruefen.mjs')) {
 		aus.sort((p, q) => p[0] - q[0]);
 		if (aus[0][0] < 4.5) schlecht++;
 		console.log(`  ${NAME[a].padEnd(6)}am engsten ${aus[0][0].toFixed(1)} (${aus[0][1]})`);
+	}
+
+	console.log('\nWeiß auf den Knöpfen beim Wischen. Was hier steht, ist bekannt und zählt nicht als Fehler');
+	for (const a of APPS) {
+		const benutzt = ['app/src/lib/components', ...dateien(a, 'app/src/routes').filter((x) => !x.includes('.')).map((x) => `app/src/routes/${x}`)].flatMap((o) => dateien(a, o).filter((n) => n.endsWith('.svelte')).map((n) => datei(a, `${o}/${n}`))).join('\n');
+		for (const k of WISCHEN) for (const w of ['hell', 'dunkel']) {
+			const v = w === 'dunkel' ? (W[a].dunkel[k] ?? W[a].hell[k]) : W[a].hell[k];
+			if (benutzt.includes(`farbe: 'var(${k})'`) && /^#[0-9a-f]{6}$/i.test(v) && kontrast('#ffffff', v) < 4.5) console.log(`  ${NAME[a].padEnd(6)}${kontrast('#ffffff', v).toFixed(1)} (${k}, ${w})`);
+		}
+	}
+
+	console.log('\nSymbole, die sich mit Rot-Grün-Schwäche ähneln (Abstand unter 4, daneben wie die meisten sie sehen)');
+	const namen = Object.keys(GRUND);
+	for (const [art, m] of Object.entries(BLIND)) {
+		const nah = namen.flatMap((a, i) => namen.slice(i + 1).map((b) => [abstand(GRUND[a], GRUND[b], m), abstand(GRUND[a], GRUND[b]), `${NAME[a]} und ${NAME[b]}`])).filter(([x]) => x < 4).sort((p, q) => p[0] - q[0]);
+		console.log(`  ${art.padEnd(10)}${nah.map(([x, y, n]) => `${n} ${x.toFixed(1)} (${y.toFixed(1)})`).join(', ')}`);
 	}
 
 	console.log('\nKontrast in Dokumenten (verlangt: 4,5)');

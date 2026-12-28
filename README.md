@@ -59,7 +59,7 @@ Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an eine
   <img src="bilder/zeichen-hell.webp" width="100%" alt="Die sechs Symbole in 88, 44 und 29 Punkten, darunter die Wortmarke mit einer Viertelkachel Luft ringsum.">
 </picture>
 
-Ein Symbol ist eine helle Figur auf einer eigenen Farbe. Flach, ohne Schrift, Schatten und Glanz, nur Vink hat einen Verlauf. Die Figur füllt rund 70 % der Höhe und ist noch bei 29 Punkten zu erkennen. Sie muss auch auf Schwarz bestehen: Im dunklen Symbolstil tauscht iOS die Farbe aus und lässt nur sie stehen.
+Ein Symbol ist eine helle Figur auf einer eigenen Farbe. Flach, ohne Schrift, Schatten und Glanz, nur Vink hat einen Verlauf. An ihrer längsten Seite nimmt die Figur 65 bis 80 % der Kachel ein, nur die Glocke von Vink 54 %. Bei 29 Punkten muss man sie noch erkennen, und auf Schwarz muss sie auch bestehen: Im dunklen Symbolstil tauscht iOS die Farbe aus und lässt nur sie stehen.
 
 | Datei in `symbole/` | Wofür |
 |---|---|
@@ -67,7 +67,7 @@ Ein Symbol ist eine helle Figur auf einer eigenen Farbe. Flach, ohne Schrift, Sc
 | `vink-rund.svg` | mit runden Ecken (22,5 von 100), für READMEs, Dokumente und alles, wo sonst niemand rundet |
 | `wortmarke-vink.svg` | Kachel und Name nebeneinander. Im Dunkeln wird der Name von selbst hell |
 
-- **Größe:** 88 über einer README, 44 vor einer Überschrift, 30 in einer Liste, nie unter 29. Was nebeneinander steht, ist gleich groß.
+- **Größe:** 88 über einer README, 44 vor einer Überschrift, 30 bis 40 in einer Liste. Kleiner als 29 nur, wenn der Name gleich daneben steht. Was nebeneinander steht, ist gleich groß.
 - **Luft:** ringsum eine Viertelkachel. So weit steht in der Wortmarke auch der Name weg.
 - **Auf farbigem Boden** steht die Figur ohne Kachel, in Papier, daneben fett der Name.
 - **Lassen:** umfärben, drehen, Schatten oder Rand dazu, zwei Symbole zu einem bauen, den Namen in einer anderen Schrift setzen, die Figur ohne Kachel auf Weiß stellen.
@@ -93,9 +93,9 @@ Ein Symbol ist eine helle Figur auf einer eigenen Farbe. Flach, ohne Schrift, Sc
 | **Kvit** | Stempeltinte `#4A42B0` | `#4A42B0` | `#B3AEF5` |
 | **Bryggers** | Kobaltblau `#2B4FB0` | | |
 
-In der App ist Vink grau, denn Rot, Orange, Blau und Grün sagen dort, wie schlimm ein Alarm ist. In Styr darf sich jede Person eine andere Farbe aussuchen, acht stehen bereit, Petrol ist der Anfang.
+In der App ist Vink grau, denn Rot, Orange, Blau und Grün gehören dort den Alarmen. In Styr darf sich jede Person eine andere Farbe aussuchen, acht stehen bereit, Petrol ist der Anfang.
 
-Die Farbe steht am gewählten Bereich, an Knöpfen, Haken und Verweisen. **Kräftig gefüllt ist nur, was gewählt ist oder als Nächstes kommt,** also ein Hauptknopf je Ansicht. Alles andere bleibt grau.
+Die Farbe steht am gewählten Bereich, an Knöpfen, Haken und Verweisen. **Kräftig gefüllt ist nur, was gewählt ist oder als Nächstes kommt,** also ein Hauptknopf je Ansicht. Alles andere bleibt grau. Nur Pleje gibt jeder Geräteart ein farbiges Kästchen, so wie iOS in seinen Einstellungen. Daran erkennt man sie wieder, eine Meldung ist das nicht.
 
 Auseinanderhalten kann die fünf nicht jeder: Mit Rot-Grün-Schwäche sehen Styr, Pleje und Hus fast gleich aus, Bryggers und Kvit auch. Deshalb steht neben der Farbe immer das Zeichen oder der Name.
 
@@ -103,14 +103,14 @@ Auseinanderhalten kann die fünf nicht jeder: Mit Rot-Grün-Schwäche sehen Styr
 
 | | Styr | Pleje | Vink | Hus | Kvit |
 |---|---|---|---|---|---|
-| **Rot** | alle, abgelaufen | überfällig | kritisch | klemmt | überfällig |
-| **Orange** | geht zur Neige | diese Woche | Warnung | steht offen | zu tun |
-| **Grün** | genug da | | behoben | alles zu | stimmt |
+| **Rot** | alle, abgelaufen | überfällig, leer | kritisch | klemmt | überfällig |
+| **Orange** | geht zur Neige | diese Woche, bald leer | Warnung | steht offen | zu tun |
+| **Grün** | genug da | voll, erledigt | behoben | alles zu | stimmt |
 | **Blau** | | | Hinweis | | |
-| **Indigo** | | | stumm | | |
+| **Indigo** | | später | stumm | | |
 | **Gelb** | | | | Licht | Textmarker, nur auf Papier |
 
-Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grün von iOS. In Hus heißen Gelb und Orange nichts anderes als Licht und offen: Eine überfällige Wartung steht dort fett statt orange.
+Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grün von iOS. In Hus ist Gelb das Licht, und Orange heißt, dass jemand hin muss: Etwas steht offen, oder der Mäher sitzt fest. Eine überfällige Wartung steht dort deshalb fett statt orange.
 
 ### Werte für die App
 
@@ -132,7 +132,7 @@ Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grü
 | `--zerstoerend` | `#D13438` | `#D13438` | Löschen, als Fläche mit weißer Schrift |
 
 - **Jede Farbe gibt es hell und dunkel,** die Farbe der App und die Grautöne beide Male auch für „Kontrast erhöhen“. Einen Umschalter in der App gibt es nicht, das entscheidet das Gerät.
-- **Kontrast:** Schrift hat mindestens 4,5 : 1, auch auf Grau. Große Schrift und Zeichen kommen mit 3 : 1 aus.
+- **Kontrast:** Schrift hat mindestens 4,5 : 1, auch auf Grau. Große Schrift und Zeichen kommen mit 3 : 1 aus. Ausgenommen sind Knöpfe, die gerade ruhen, und der graue Beispieltext in leeren Feldern, wie in iOS.
 - **Ein ruhender Knopf ist grau,** nicht blass in der Farbe der App. Blass sieht kaputt aus.
 
 ## Schrift
@@ -154,7 +154,7 @@ Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grü
 | `--titel-3` | 20 | 400 | Knöpfe im Aktionsblatt |
 | `--kopfzeile` | 17 | 600 | über einer Karte, im Kopf eines Blatts |
 | `--koerper` | 17 | 400 | Zeilen |
-| `--hinweis` | 16 | 500 | Umschalter |
+| `--hinweis` | 16 | 500, gewählt 600 | Umschalter |
 | `--unterzeile` | 15 | 400 bis 600 | zweite Zeile, Knopf in der Zeile |
 | `--fussnote` | 13 | 400 | Erklärung unter einer Karte |
 | `--bildunterschrift` | 12 | 400 | das Kleinste, was es gibt |
@@ -162,7 +162,7 @@ Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grü
 - **17 ist nur der Anfang.** Am iPhone und iPad gilt die Textgröße aus den Einstellungen. Titel wachsen langsamer mit, Kleines wird nie kleiner als 11.
 - **Überschriften** stehen nie in Großbuchstaben.
 - **Zahlen untereinander** brauchen Ziffern, die alle gleich breit sind (`tabular-nums`). Albert Sans hat keine: Die 1 ist halb so breit wie die 4. In Dokumenten setzt solche Spalten deshalb die Systemschrift.
-- **Albert Sans** steht im Text in Stärke 400, Wörtliches in 500, Kleines in 600 und Überschriften in 700, dort 3,5 % enger.
+- **Albert Sans** steht im Text in Stärke 400, Wörtliches in 500, Kapseln und Tabellenköpfe in 600, Überschriften in 700. Je größer sie sind, desto enger, die größte um 3,5 %.
 
 ## Ton
 
@@ -192,7 +192,7 @@ Nüchtern, trocken, kurz. Hauptsätze, die sagen, was ist. Zahlen statt Adjektiv
 
 | Was | Punkte |
 |---|---|
-| Zeile | 52 hoch, mit zwei Zeilen Text 60 |
+| Zeile | mindestens 52 hoch, mit zwei Zeilen Text 60 |
 | Knopf über die ganze Breite | 52, Kapsel |
 | Knopf in einer Zeile | 34 zu sehen, 44 zu treffen |
 | kleinste Trefffläche | 44 × 44 |
@@ -206,17 +206,19 @@ Nüchtern, trocken, kurz. Hauptsätze, die sagen, was ist. Zahlen statt Adjektiv
 | Rundung von Vorschaubildern und Kästchen | 8 |
 
 - **Eine Rundung je Ansicht.** Was innen liegt, ist konzentrisch (außen minus Abstand) oder eckig.
-- **Pläne und Papier bleiben eckig.** Ein Grundriss mit runden Ecken stimmt nicht.
+- **Pläne und ganze Seiten Papier bleiben eckig.** Ein Grundriss mit runden Ecken stimmt nicht.
 - **Breiten kommen aus dem Raster,** nie aus der Länge der Beschriftung. Kanten liegen übereinander, nichts wirkt gewürfelt.
 - **Karten haben keinen Schatten.** Schatten hat nur, was schwebt: Leiste, Hinweis, Blatt, Menü.
 
 | Fenster | Aufbau |
 |---|---|
-| schmaler als 768 oder niedriger als 500 | Leiste unten, schwebend, nur Zeichen. Blätter kommen von unten |
-| ab 768 × 500 | Seitenleiste, 84 breit, Zeichen und kleiner Name. Blätter stehen in der Mitte |
+| schmaler als 768 oder niedriger als 500 | Leiste unten, schwebend, nur Zeichen |
+| ab 768 × 500 | Seitenleiste, 84 breit, Zeichen und kleiner Name |
 | ab 1100 | Seitenleiste, 240 breit, mit Namen, einklappbar. Daneben ist Platz für Liste und Inhalt zugleich |
 
-Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das Gerät: Ein schmales Fenster am Mac sieht aus wie ein iPhone.
+**Blätter** kommen unter 768 Breite von unten, darüber stehen sie in der Mitte. Nur die Einstellungen fahren am iPhone von oben herein, wo das Profilbild sitzt. In Hus sind sie eine Seite.
+
+Der Inhalt wird höchstens 720 breit, samt Rand. Mehr bekommt nur, was nebeneinandersteht: in Hus bis 1180, beim Beleg in Kvit bis 1080. Es zählt der Platz, nicht das Gerät: Ein schmales Fenster am Mac sieht aus wie ein iPhone.
 
 ## Bausteine
 
@@ -233,21 +235,21 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 | **Überschrift** | `.gruppe > h2`, `.kopf` | Grau über Einstellungen, in Textfarbe über Inhalten. Eine Zahl daneben ist grau und nicht fett |
 | **Hauptknopf** | `--akzent-voll` | Einer je Ansicht, gefüllt. Der zweite Weg daneben ist getönt |
 | **Knopf in der Zeile** | `.kapselknopf`, `.pille` | Ein Wort, das sagt, was passiert: „Bestellt“, „Schließen“ |
-| **Schalter** | `Schalter.svelte` | Gilt sofort, ohne „Sichern“. Klappt es nicht, springt er zurück |
+| **Schalter** | `Schalter.svelte` | Gilt in den Einstellungen sofort. Klappt es nicht, springt er zurück. In einem Formular gilt er mit „Sichern“ |
 | **Umschalter** | `.segmente` | Zwei bis fünf gleichrangige Ansichten, alle Felder gleich breit |
-| **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. `/` springt hinein |
+| **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. ⌘F springt hinein |
 | **Band** | `.band` | Oben auf der Seite, solange etwas nicht stimmt, etwa ohne Verbindung |
-| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt 3 Sekunden, mit „Rückgängig“ 6, mit „Ansehen“ 10 |
-| **Blatt** | `Formblatt.svelte` | „Abbrechen“ links, „Sichern“ rechts und grau, bis sich etwas geändert hat. Mit einem einzigen Feld ist die Tastatur gleich offen |
-| **Aktionsblatt** | `Aktionsblatt.svelte` | Die Frage, wo es kein Rückgängig gibt. Rot, was zerstört, „Abbrechen“ fett und für sich |
-| **Wischen** | `Wischzeile.svelte` | Nach links: löschen, erledigen, stummschalten. Nach rechts: was dazukommt. Bis über die Hälfte gezogen löst es aus |
+| **Hinweis** | `Hinweis.svelte` | Unten, immer dunkel. Bleibt 3 Sekunden, mit „Rückgängig“ mindestens 6, mit „Ansehen“ 10 |
+| **Blatt** | `Formblatt.svelte` | „Abbrechen“ links, „Sichern“ rechts und grau, bis sich etwas geändert hat. Beginnt es mit Schreiben, ist die Tastatur gleich offen |
+| **Aktionsblatt** | `Aktionsblatt.svelte` | Die Frage, wo es kein Rückgängig gibt, oder die Wahl zwischen mehreren Wegen. Rot, was zerstört, „Abbrechen“ fett und für sich |
+| **Wischen** | `Wischzeile.svelte` | Nach links: löschen, erledigen, stummschalten. Nach rechts: was dazukommt. Über die Hälfte gezogen, gilt es beim Loslassen, bei zwei Knöpfen ab 65 % |
 | **Leere Ansicht** | `Leer.svelte` | Zeichen, Titel, ein Satz. Mit Haken ist es eine gute Nachricht |
-| **Zeichen** | `Symbol.svelte` | Framework7 Icons und Eigenes in derselben Strichstärke, eingetragen in `werkzeuge/symbole.ts`, nie als `<svg>` in einer Seite. Am gewählten Bereich gefüllt, sonst als Strich |
-| **Profilbild** | `Plakette.svelte` | Das Foto, sonst der erste Buchstabe auf der Farbe der App |
+| **Zeichen** | `Symbol.svelte` | Framework7 Icons und Eigenes in derselben Strichstärke, eingetragen in `werkzeuge/symbole.ts`. Am gewählten Bereich gefüllt, sonst als Strich. In die Seite selbst gezeichnet wird nur, was kein Zeichen ist: der große Haken, ein Ring, der GiroCode |
+| **Profilbild** | `Plakette.svelte` | Das Foto, sonst der erste Buchstabe auf der Farbe der App. In Styr hat jede Person ihre eigene |
 
-**Glas** gibt es nur am iPhone und nur für das, was schwebt. Nie für einen Knopf, nie im Inhalt. Ab 768 Punkten ist alles deckend, bei „Kontrast erhöhen“ auch.
+**Glas** gibt es nur am iPhone und nur für das, was schwebt. Nie für einen Knopf, nie im Inhalt. Ab 768 × 500 ist alles deckend, bei „Kontrast erhöhen“ auch.
 
-**Neue Bausteine** entstehen in einer App und wandern von dort in die anderen, Referenz ist Pleje. Fünfzehn Dateien sind schon überall gleich, wo es sie gibt, etwa `zug.ts`, `lauf.ts` und `feder.ts`. Wer eine davon ändert, ändert sie überall. Welche es sind, sagt `node werkzeug/pruefen.mjs`.
+**Neue Bausteine** entstehen in einer App und wandern von dort in die anderen, verglichen wird mit Pleje. Fünfzehn Dateien, die mindestens vier Apps haben, sind dort bis auf den Namen der App gleich, etwa `zug.ts`, `lauf.ts` und `feder.ts`. Wer eine davon ändert, ändert sie überall. Welche es sind, sagt `node werkzeug/pruefen.mjs`.
 
 ## Bewegung
 
@@ -262,9 +264,9 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 
 - **Bewegt wird nur, was sich ändert.** Zwischen den Bereichen springt die Ansicht, wie in iOS.
 - **Der Finger führt.** Was er zieht, folgt ihm sofort und lässt sich unterwegs wieder greifen.
-- **Bei „Bewegung reduzieren“** ist alles gleich am Ziel.
+- **Bei „Bewegung reduzieren“** ist alles gleich am Ziel. Nur der Kringel dreht sich weiter, langsamer.
 - **Der spürbare Tick** kommt, wo etwas umspringt oder abgehakt wird. Nie beim Blättern, Rollen oder Schreiben.
-- **Eine Geste ist eine Zugabe.** Denselben Weg gibt es immer auch als Knopf.
+- **Eine Geste ist eine Zugabe.** Dasselbe geht immer auch als Knopf, mit der Tastatur oder als Regler für VoiceOver.
 
 ## Wörter
 
@@ -285,7 +287,7 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 | eine Mitteilung ist verpufft | Zuletzt gemeldet: …, daneben „Ansehen“ |
 
 - **Zeit steht so da, wie man sie sagt:** „seit 6 Tagen“, „bis Mi“, „noch 19 Läufe“, „um 14:55 Uhr“.
-- **Zahl und Einheit** trennt ein geschütztes Leerzeichen. Der Punkt zwischen zwei Angaben steht am Ende der Zeile, nie am Anfang der nächsten. In Mitteilungen und Schnittstellen steht ein gewöhnliches Leerzeichen, dort vergleicht vielleicht jemand.
+- **Zahl und Einheit** trennt ein geschütztes Leerzeichen. Der Punkt zwischen zwei Angaben steht am Ende der Zeile, nie am Anfang der nächsten. In Schnittstellen und in der Datenbank steht ein gewöhnliches, dort vergleicht vielleicht jemand.
 - **In einer Reihe** steht die Einheit an allen Zahlen oder an keiner.
 - **Personen** heißen beim Namen, Geräte auch: „Fensterkontakt Bad“, nicht „Regel 14“.
 - **Anführungszeichen** sind „diese“, Auslassungspunkte haben ein Leerzeichen davor.
@@ -296,9 +298,9 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 |---|---|
 | nichts zu tun | eine gute Nachricht mit Haken: „Alles gepflegt“, „Nichts offen“ |
 | noch nichts angelegt | womit man anfängt, mit Knopf |
-| nichts gefunden | „Keine Treffer“, darunter, wonach gesucht wurde |
-| es dauert | das Alte bleibt stehen, nach 0,8 Sekunden dreht sich oben ein Kringel |
-| kein Netz | was zuletzt da stand. Nichts springt, nichts Getipptes geht verloren |
+| nichts gefunden | „Keine Treffer“ und wonach gesucht wurde, in einer Zeile kurz „Nichts gefunden“ |
+| es dauert | das Alte bleibt stehen, nach 0,8 Sekunden dreht sich ein Kringel |
+| kein Netz | was zuletzt da stand. Nichts springt, nichts Getipptes geht verloren. Wer die App erst dann öffnet, liest „Keine Verbindung“, nur Styr hat sich die Einkaufsliste gemerkt |
 | die Antwort bleibt aus | dass es unklar ist. Der Knopf ruht, bis die Liste wieder stimmt, sonst entsteht dasselbe zweimal |
 | eine Quelle schweigt | „Stand unbekannt“ oder „wird geprüft …“, nie der alte Stand als wahr |
 | etwas ist abgehakt, stumm oder gelöscht | sofort, darunter „Rückgängig“ |
@@ -316,15 +318,15 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 
 - **Der Titel sagt, worum es geht,** der Text, was ist oder was zu tun ist.
 - **Jede App schickt ihre eigenen.** Ein Tipp öffnet genau die Sache, dort erledigt man sie mit einem weiteren.
-- **Zu einer Sache gibt es eine Mitteilung.** Die neue ersetzt die alte: Aus „Bitte überweisen“ wird „Anna hat überwiesen“.
+- **Zu einer Sache gibt es eine Mitteilung.** Die neue ersetzt die alte: Aus „Bitte überweisen“ wird „Anna hat überwiesen“. Kommt viel auf einmal, ist es eine für alles, und die öffnet die Übersicht.
 - **Eingeschaltet wird je Gerät,** und iOS fragt erst nach einem Tipp.
-- **In der Nachtruhe** kommt alles leise, nur Kritisches in Vink nicht. Morgens steht in einer Mitteilung, wie viel es war.
+- **In der Nachtruhe** kommt nichts, nur Kritisches in Vink. Morgens steht in einer Mitteilung, wie viel es war. Hus wartet bis dahin und lässt weg, was sich erledigt hat.
 
 ## Für alle
 
-- **Große Schrift:** Bis zur größten Stufe (AX5) bricht alles um, statt abzuschneiden. Der Wert rückt dann unter den Text.
-- **VoiceOver:** Eine Zeile ist ein Satz. Je Handgriff gibt es eine Ansage, und angesagt wird nur, was belegt ist. Von selbst landet der Fokus nie auf einem Knopf, sonst schließt der nächste Doppeltipp ein Tor auf.
-- **Tastatur:** Zahlen wechseln den Bereich, `/` springt in die Suche, Esc schließt. Der Fokus hat einen Ring von 3 Punkten, aber nur nach der Tastatur, nicht nach einem Tipp.
+- **Große Schrift:** Bis zur größten Stufe (AX5) bricht der Inhalt um, statt abzuschneiden, und der Wert rückt unter den Text. Nur Namen in Leisten und engen Kacheln dürfen mit … enden.
+- **VoiceOver:** Eine Zeile ist ein Satz. Je Handgriff gibt es eine Ansage, und angesagt wird nur, was belegt ist. Verschwindet eine Zeile, geht der Fokus zur nächsten oder zur Überschrift, nie auf einen Knopf. Sonst setzt der nächste Doppeltipp ein Tor in Bewegung.
+- **Tastatur:** ⌘ mit einer Zahl wechselt den Bereich, ⌘F springt in die Suche, Esc schließt. Außer in Styr reicht die Zahl allein. Der Fokus hat einen Ring von 3 Punkten, aber nur nach der Tastatur, nicht nach einem Tipp.
 - **Ein Knopf, der wartet,** bekommt `aria-disabled` und nicht `disabled`. Sonst verliert er den Fokus, und VoiceOver beginnt von vorn.
 
 ## An der Wand
@@ -332,8 +334,9 @@ Der Inhalt wird höchstens 720 breit, samt Rand. Es zählt der Platz, nicht das 
 Hus gibt es auch für einen Bildschirm, den niemand anfasst. Dort gilt anderes:
 
 - **Zuerst den Abstand ausrechnen,** dann die Schrift, dann erst gestalten.
-- Immer dunkel, nichts bewegt sich, alles bleibt an seiner Stelle.
-- Schrift und Linien auf Schwarz, keine Flächen, keine Emojis. Die Ausnahme ist der rote Balken, wenn es klingelt.
+- Immer dunkel, nichts bewegt sich, alles bleibt an seiner Stelle. Nur die Mülltonnen rücken nach.
+- Schrift und Linien auf Schwarz, keine Kacheln, keine Emojis. Die Ausnahme ist der rote Balken, wenn es klingelt.
+- Die Schrift bringt Hus mit (Inter). Ein kleiner Rechner hat selten eine, die man von weitem gern liest.
 - Wer da ist, Kameras, Schlösser und Termine stehen nicht dort: Es liest jeder mit, der davorsteht.
 
 ## Dokumente
@@ -352,7 +355,7 @@ Ein Bericht, eine Anleitung oder eine Übersicht ist keine App. Man liest von ob
 | **Grund** | Grau, im Dunkeln Schwarz | Papier `#F6EEDF`, im Dunkeln Nacht `#1B2430` |
 | **Schrift** | die des Geräts | Albert Sans, Zahlenspalten in der des Geräts |
 | **Farbe** | die der App | Blau von Bryggers. Ein Abschnitt über eine App nimmt ihre an |
-| **Text** | steht in Karten | steht auf dem Papier, höchstens 68 Zeichen breit |
+| **Text** | steht in Karten | steht auf dem Papier, rund 68 Zeichen breit |
 | **Karte** | der Normalfall | nur für etwas, das für sich steht |
 | **Verweis** | farbig | farbig und unterstrichen |
 | **Leisten, Glas, Bewegung** | ja | nein |
@@ -373,11 +376,11 @@ Ein Bericht, eine Anleitung oder eine Übersicht ist keine App. Man liest von ob
 
 - **Zimmer sind eckig, Karten rund.** Der Kopf ist ein Zimmer: Boden in der Farbe der App, außen herum die Wand, oben ein Fenster.
 - **Das Wichtigste steht im Kopf.** Wer nur den liest, weiß Bescheid.
-- **Gedruckt** wird immer hell und ohne Flächen, auch wenn der Bildschirm dunkel ist.
+- **Gedruckt** wird immer hell, ohne Zimmer und ohne Papierton, auch wenn der Bildschirm dunkel ist. Zustände und Hinweise behalten ihre Farbe.
 
 ## Bilder
 
-Jedes Bild, das nach draußen geht, ist ein Zimmer: Wand aus Papier, Boden in der Farbe der App, oben ihr Zeichen und „**Vink** heißt Wink“, darunter eine Karte mit einer Aufnahme. Dasselbe Gerüst für alle, sonst wirkt es zusammengewürfelt.
+Auf der Org-Seite und bei Instagram steht jede App in ihrem Zimmer: Wand aus Papier, Boden in der Farbe der App, oben ihr Zeichen und „**Vink** heißt Wink“, darunter eine Karte mit einer Aufnahme. Dasselbe Gerüst für alle, sonst wirkt es zusammengewürfelt. In den READMEs stehen die Aufnahmen für sich.
 
 | | Wert |
 |---|---|
@@ -390,7 +393,7 @@ Jedes Bild, das nach draußen geht, ist ein Zimmer: Wand aus Papier, Boden in de
 
 - **Aufnahmen sind echt, die Daten erfunden.** Keine echten Namen, Beträge, Adressen, Kennzeichen, auch nicht verpixelt.
 - **Das erfundene Haus muss bewohnbar sein.** Vor der Haustür steht keine Garderobe, vor dem Fenster hängt keine Lampe, und keine Tür schlägt gegen die Treppe.
-- **Hell und dunkel** gehören als Paar in ein `<picture>`, aufgenommen am selben erfundenen Tag.
+- **Aufnahmen** gibt es hell und dunkel, als Paar in einem `<picture>` und vom selben erfundenen Tag. Ein Zimmer hat nur eine Fassung.
 - **Für iPhone und Mac** gibt es zwei Zuschnitte, wenn Schrift im Bild ist. Am iPhone ist es nur rund 300 Punkte breit.
 - **Gezeigt wird nur, was läuft.**
 
@@ -423,34 +426,40 @@ Die Farbe sagt, **von wem etwas kommt.** Grau kommt von den anderen Programmen: 
 
 ## READMEs und Code
 
-Eine README hat immer denselben Aufbau:
+So ist eine README aufgebaut, die von Styr noch nicht:
 
 1. Symbol (88 breit) und Name in der Mitte.
 2. „*Vink* ist Dänisch und heißt Wink oder Hinweis.“ Danach in zwei Sätzen, was die App tut und was nicht, und dass sie kein fertiges Produkt ist.
-3. Eine Reihe mit vier oder fünf Aufnahmen, je 150 breit, hell und dunkel, darunter der Name des Bereichs.
-4. Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“.
+3. Eine Reihe mit vier oder fünf Aufnahmen, je 150 breit, hell und dunkel, darunter, was man sieht.
+4. Eine Geschichte in vier nummerierten Schritten: „Eine Platte läuft voll“, „Der Schornsteinfeger war da“. Kvit hat zwei.
 5. „Und sonst“, „Was man braucht“, „Installieren“.
 
 - **Sprache:** Oberfläche, Doku, Bezeichner und Kommentare sind deutsch. Die Integrationen für Home Assistant sind englisch, dort liest die ganze Welt mit.
 - **Kommentare** sagen, was gilt und warum. Wie es früher war, steht im Änderungsverlauf.
 - **Dateien:** `CLAUDE.md` als kurzer Einstieg, `docs/architektur.md`, `docs/oberflaeche.md` und `docs/aenderungsverlauf.md` mit dem Neuesten oben.
-- **Beispiele** heißen Anna und Ben und wohnen bei `example.net`.
+- **Beispiele** heißen Anna und Ben und wohnen bei `example.net` oder `example.org`.
 - **Ein Verweis in eine andere App** bekommt `onclick={nach_safari}`. Vom Home-Bildschirm aus öffnet iOS ihn sonst in einem Fenster ohne Anmeldung.
 - **Lizenz:** AGPL-3.0-or-later.
 
 ## Wo die Apps noch abweichen
 
-Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs`. Vink und Kvit stimmen in allen gemeinsamen Werten mit Pleje überein, in Hus fehlen nur ein paar, die es nicht braucht.
+Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. Vink und Kvit stimmen bis auf die Kästchen mit Pleje überein, in Hus fehlen dazu ein paar Werte, die es nicht braucht.
 
 | Wo | Was |
 |---|---|
-| **Styr** | Karten haben Rundung 12, Blätter 18 statt 26 und 38. Der Schalter misst 51 × 31, Überschriften über Karten stehen in Großbuchstaben |
+| **Styr** | Karten haben Rundung 18 statt 26, Blätter je nach Größe 12, 18 oder 38. Der Schalter misst 51 × 31, Überschriften über Karten stehen in Großbuchstaben |
 | **Styr** | Schriftgrößen sind feste Vielfache. Mit der größten Schrift wird der Titel dadurch 106 Punkte groß statt 60 |
-| **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`) |
-| **Pleje, Hus** | Der Knopf in der Zeile heißt einmal `.kapselknopf` und ist getönt, einmal `.pille` und ist grau |
+| **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`), Seiten, Blätter und Schalter also mit eigenen Kurven |
+| **Styr** | Am iPhone quer steht schon die Seitenleiste da. In engen Zeilen ist eine Trefffläche nur 28 × 28 |
+| **Pleje** | Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0 |
+| **Pleje, Vink, Hus, Kvit** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und der graue Text darin hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
+| **Alle** | Beim Anmelden wird der wartende Knopf blass statt grau |
 | **Alle** | Der Hauptknopf ist im Dunkeln nicht überall gleich: auf Seiten kräftig mit weißer Schrift, in Blättern und beim Anmelden hell mit dunkler |
-| **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`. Die Töne sind eine Spur anders |
+| **Vink** | Vor dem Aufheben einer Stummschaltung kommt eine Frage, obwohl es danach „Rückgängig“ gibt |
+| **Vink, Hus** | Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29 |
+| **Pleje, Hus** | Der Knopf in der Zeile heißt einmal `.kapselknopf` und ist getönt, einmal `.pille` und ist grau |
 | **Pleje** | Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt |
+| **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`. Die Töne sind eine Spur anders |
 | **Kvit** | Ben heißt dort Bo |
 
 Das ist eine Liste, kein Auftrag. Die neuen Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus. Ob Styr nachzieht, ist nicht entschieden.

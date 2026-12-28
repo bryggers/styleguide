@@ -230,17 +230,17 @@ ${mass(44, 44, 44, 96, '52')}${mass(44, 96, 44, 156, '60')}${mass(405, 30, 421, 
 const LINIE = { styr: 'var(--styr)', pleje: 'var(--pleje)', vink: 'var(--vink)', hus: 'var(--linie-hus)', kvit: 'var(--kvit)', andere: 'var(--linie-andere)' };
 function linien() {
 	const spitze = (x, y, r) => `M${x - r * 4.6} ${y - 4.1}L${x} ${y}L${x - r * 4.6} ${y + 4.1}`;
-	const linie = (von, x1, x2, y, wort, wo) => { const r = Math.sign(x2 - x1); return `<path class="spur" d="M${x1} ${y}H${x2}${spitze(x2, y, r)}" stroke="${LINIE[von]}"/><text class="wort" x="${(x1 + x2) / 2}" y="${wo < 0 ? y - 8 : y + 17}" fill="${von === 'andere' ? 'var(--text-zweit)' : LINIE[von]}">${wort}</text>`; };
+	const linie = (von, x1, x2, y, wort, wo) => { const r = Math.sign(x2 - x1); return `<path class="spur" d="M${x1} ${y}H${x2}${spitze(x2, y, r)}" stroke="${LINIE[von]}"/><text class="wort" x="${(x1 + x2) / 2}" y="${wo < 0 ? y - 8 : y + 17}" fill="${von === 'andere' ? 'var(--wort-andere)' : LINIE[von]}">${wort}</text>`; };
 	const app = (a, x, y) => `<g transform="translate(${x - 28} ${y - 28})">${kachel(a, 56)}</g><text class="app" x="${x}" y="${y + 49}" fill="${LINIE[a]}">${NAME[a]}</text>`;
-	const feld = (innen, was) => `<svg viewBox="0 0 330 118" role="img" aria-label="${was}">${innen}</svg>`;
+	const feld = (innen, was) => `<svg viewBox="0 0 290 118" role="img" aria-label="${was}">${innen}</svg>`;
 	const fremd = (t, x, y) => `<rect class="fremd" x="${x - 66}" y="${y - 24}" width="132" height="48" rx="12"/><text class="app" x="${x}" y="${y + 5}" fill="var(--text)">${t}</text>`;
 	return {
-		css: `:host { display: block } .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 8px 20px; padding: 24px 22px 14px; border-radius: 26px; background: var(--flaeche) } svg { display: block; width: 100%; height: auto; overflow: visible } g svg { width: 56px; height: 56px } .spur { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
-.wort { font: 500 12.500px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; text-anchor: middle } .app { font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; text-anchor: middle } .fremd { fill: none; stroke: var(--linie) }`,
+		css: `:host { display: block } .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 8px 20px; padding: 24px 22px 14px; border-radius: 26px; background: var(--flaeche) } svg { display: block; width: 100%; max-width: 330px; height: auto; margin-inline: auto; overflow: visible } g svg { width: 56px; height: 56px } .spur { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+.wort { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; text-anchor: middle } .app { font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; text-anchor: middle } .fremd { fill: none; stroke: var(--linie) }`,
 		html: `<div class="felder">${[
-			feld(`${app('pleje', 34, 44)}${app('vink', 296, 44)}${linie('pleje', 72, 258, 38, 'Überfälliges, Batterien', -1)}${linie('vink', 258, 72, 50, 'Erledigtes, Fehlendes', 1)}`, 'Von Pleje zu Vink Überfälliges und Batterien, zurück Erledigtes und Fehlendes.'),
-			feld(`${app('kvit', 34, 44)}${app('styr', 296, 44)}${linie('kvit', 72, 258, 44, 'Einkäufe vom Bon', -1)}`, 'Von Kvit zu Styr die Einkäufe vom Bon.'),
-			feld(`${app('hus', 34, 44)}${fremd('Home Assistant', 263, 44)}${linie('hus', 72, 188, 38, 'Schalten', -1)}${linie('andere', 188, 72, 50, 'Geräte', 1)}`, 'Von Hus zu Home Assistant Schalten, zurück Geräte.')
+			feld(`${app('pleje', 34, 44)}${app('vink', 256, 44)}${linie('pleje', 72, 218, 38, 'Überfälliges, Batterien', -1)}${linie('vink', 218, 72, 50, 'Erledigtes, Fehlendes', 1)}`, 'Von Pleje zu Vink Überfälliges und Batterien, zurück Erledigtes und Fehlendes.'),
+			feld(`${app('kvit', 34, 44)}${app('styr', 256, 44)}${linie('kvit', 72, 218, 44, 'Einkäufe vom Bon', -1)}`, 'Von Kvit zu Styr die Einkäufe vom Bon.'),
+			feld(`${app('hus', 34, 44)}${fremd('Home Assistant', 223, 44)}${linie('hus', 72, 148, 38, 'Schalten', -1)}${linie('andere', 148, 72, 50, 'Geräte', 1)}`, 'Von Hus zu Home Assistant Schalten, zurück Geräte.')
 		].join('')}</div>`
 	};
 }
