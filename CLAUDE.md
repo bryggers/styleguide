@@ -30,9 +30,8 @@ node werkzeug/pruefen.mjs   # Kontraste, und wo die Apps abweichen
 ```
 
 Kein Paket, kein `npm install`. Die App-Repos müssen daneben liegen (`../styr`, `../pleje`, `../vink`, `../hus`,
-`../kvit`, `../bryggers-github`), gelesen wird immer `origin/main`, vorher also dort `git fetch`. Hus ist privat,
-ohne Zugang dazu laufen `bauen.mjs` und `pruefen.mjs` nicht. Playwright für `bilder.mjs` und `breiten.mjs` kommt
-aus einem dieser Repos.
+`../kvit`, `../bryggers-github`), gelesen wird immer `origin/main`, vorher also dort `git fetch`.
+Playwright für `bilder.mjs` und `breiten.mjs` kommt aus einem dieser Repos.
 
 - **Nichts abtippen, was im Code steht.** Farben, Symbole und Stile der Muster liest der Bau aus den Apps.
 - **Eine Regel kommt erst hinein, wenn es sie gibt:** weil eine App sie schon hat oder weil sie entschieden ist.

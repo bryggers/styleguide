@@ -15,7 +15,7 @@ Ausgedacht ist hier wenig. Das meiste steht längst in den Apps, nur nie an eine
 | [vorlage.html](vorlage.html) | jeder Baustein eines Dokuments einmal, zum Abschreiben |
 | [symbole/](symbole) | Symbole und Wortmarken als SVG |
 
-Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. Das von Hus ist privat, ohne Zugang dazu laufen `bauen.mjs` und `pruefen.mjs` nicht. Was sie bauen, liegt fertig hier.
+Die Programme in [werkzeug/](werkzeug) bauen das alles aus den Repos der Apps. Was sie bauen, liegt fertig hier.
 
 ## Das Wichtigste
 
