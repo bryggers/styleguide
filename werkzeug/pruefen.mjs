@@ -12,7 +12,7 @@ export const kontrast = (a, b) => { const [x, y] = [hell(a), hell(b)].sort((p, q
 /** Referenz ist Pleje: Von dort sind die gemeinsamen Bausteine in die anderen Apps gewandert. */
 const REFERENZ = 'pleje';
 /** Darf in jeder App anders sein: die eigene Farbe und was nur eine App kennt. */
-const EIGEN = /^--(akzent|text-auf-akzent|schwere|stumm|signal|licht|auf-licht|leiste|offen|sonne|netz|einspeisung|rot|orange|gut|marker|zimmer|ab-)/;
+const EIGEN = /^--(akzent|text-auf-akzent|stumm|licht|auf-licht|leiste|offen|sonne|netz|einspeisung|marker|zimmer|ab-)/;
 
 /** Wie eine Farbe mit Grün- und mit Rotblindheit aussieht (Machado, Oliveira, Fernandes 2009, volle Stärke), auf linearem RGB. */
 const BLIND = {
@@ -29,7 +29,7 @@ const abstand = (a, b, blind) => {
 	return 100 * Math.hypot(...x.map((v, i) => v - y[i]));
 };
 /** Worauf beim Wischen weiße Schrift steht. */
-const WISCHEN = ['--signal-gut-flaeche', '--stumm', '--akzent-voll', '--zerstoerend'];
+const WISCHEN = ['--erledigt', '--stumm', '--akzent-voll', '--zerstoerend'];
 
 if (process.argv[1]?.endsWith('pruefen.mjs')) {
 	const W = Object.fromEntries(APPS.map((a) => [a, werte(a)]));

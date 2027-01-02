@@ -130,12 +130,16 @@ Rot ist überall auch „Löschen“, und ein Schalter, der an ist, hat das Grü
 | `--schwere-warnung` | `#A14D00` | `#FFB340` | Orange |
 | `--schwere-behoben` | `#17541F` | `#6FD97E` | Grün |
 | `--schwere-info` | `#0A5CAD` | `#70B4FF` | Blau |
+| `--schwere-behoben-flaeche` | `#2F9E44` | `#51CF66` | Grün ohne Schrift, etwa ein Balken |
+| `--erledigt` | `#237E37` | `#237E37` | „Erledigt“ beim Wischen, als Fläche mit weißer Schrift |
 | `--stumm` | `#5856D6` | `#5E5CE6` | Indigo, als Fläche mit weißer Schrift |
 | `--zerstoerend` | `#D13438` | `#D13438` | Löschen, als Fläche mit weißer Schrift |
 
 - **Jede Farbe gibt es hell und dunkel,** die Farbe der App und die Grautöne beide Male auch für „Kontrast erhöhen“. Einen Umschalter in der App gibt es nicht, das entscheidet das Gerät.
 - **Kontrast:** Schrift hat mindestens 4,5 : 1, auch auf Grau. Große Schrift und Zeichen kommen mit 3 : 1 aus. Ausgenommen sind Knöpfe, die gerade ruhen, und der graue Beispieltext in leeren Feldern, wie in iOS.
-- **Ein ruhender Knopf ist grau,** nicht blass in der Farbe der App. Blass sieht kaputt aus.
+- **Ein ruhender Knopf ist grau,** nicht blass in der Farbe der App. Blass sieht kaputt aus. Das gilt auch, solange er auf eine Antwort wartet.
+- **Der Hauptknopf ist kräftig mit weißer Schrift,** hell wie dunkel (`--akzent-voll`, `--text-auf-voll`). Nur bei „Kontrast erhöhen“ ist er im Dunkeln hell mit dunkler Schrift.
+- **Die leise Fläche** (`--akzent-leise`) ist in beiden Ansichten in der Farbe der App getönt, in Vink also grau.
 
 ## Schrift
 
@@ -237,10 +241,10 @@ Der Inhalt wird höchstens 720 breit, samt Rand, in Styr 44 rem. Mehr bekommt nu
 | **Liste** | `.liste`, `.zeile` | Links, worum es geht, rechts, was gilt. Unter dem Finger wird die ganze Zeile grau, und ihre Linien verschwinden |
 | **Überschrift** | `.gruppe > h2`, `.kopf` | Grau über Einstellungen, in Textfarbe über Inhalten. Eine Zahl daneben ist grau und nicht fett |
 | **Hauptknopf** | `--akzent-voll` | Einer je Ansicht, gefüllt. Der zweite Weg daneben ist getönt |
-| **Knopf in der Zeile** | `.kapselknopf`, `.pille` | Ein Wort, das sagt, was passiert: „Bestellt“, „Schließen“ |
+| **Knopf in der Zeile** | `.kapselknopf` | Getönt. Ein Wort, das sagt, was passiert: „Bestellt“, „Schließen“ |
 | **Schalter** | `Schalter.svelte` | Gilt in den Einstellungen sofort. Klappt es nicht, springt er zurück. Unter den Eingaben eines Blatts gilt er mit „Sichern“ |
 | **Umschalter** | `.segmente` | Zwei bis fünf gleichrangige Ansichten, alle Felder gleich breit |
-| **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. ⌘F springt hinein |
+| **Suchfeld** | `.suchfeld` | Steht über der Liste, die es durchsucht. ⌘F springt hinein, in einem offenen Blatt in dessen Suche. Mit der Tastatur steht der Ring um die ganze Kapsel, beim Antippen keiner |
 | **Filter** | `Merkmale.svelte` | Kapseln über der Liste, je Merkmal eine. Was gewählt ist, steht vorn, ist gefüllt und trägt ein Kreuz. Bisher nur in Kvit |
 | **Auswahl** | `Auswahlleiste.svelte` | Nach „Auswählen“ steht am iPhone dort, wo sonst die Bereiche sind, was mit mehreren Zeilen zugleich geht. Bisher nur in Kvit |
 | **Säulen** | `Saeulen.svelte` | Beträge je Monat oder Jahr, alle in einer Farbe. Eine Zahl trägt nur die gewählte, sonst die höchste. Antippen lässt sich die ganze Spalte. Bisher nur in Kvit |
@@ -451,26 +455,19 @@ So ist eine README aufgebaut, die von Styr noch nicht:
 
 ## Wo die Apps noch abweichen
 
-Stand 28. Dezember 2026, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. In den gemeinsamen Maßen und Grautönen stimmen Vink und Kvit bis auf die Kästchen mit Pleje überein, in Styr und Hus fehlen dazu ein paar, die sie nicht brauchen. Eigene Farben zählen nicht mit.
+Stand 2. Januar 2027, nachgezählt mit `node werkzeug/pruefen.mjs` und einmal gegen den Code gelesen. Maße, Grautöne und Zustandsfarben sind überall dieselben. Was eine App nicht braucht, fehlt dort: In Styr und Kvit gibt es keine Kästchen links in der Zeile, in Hus kein Wischen. Eigene Farben zählen nicht mit.
+
+Das hier ist mit Absicht anders:
 
 | Wo | Was |
 |---|---|
-| **Styr** | Blätter, Züge und VoiceOver laufen noch ohne die gemeinsamen Dateien (`Formblatt`, `zug`, `lauf`, `ansage`), Seiten und Blätter also mit eigenen Kurven |
-| **Styr** | Die Seitenleiste kommt ab 768 Breite, auch wenn das Fenster so niedrig ist wie ein iPhone im Querformat. In engen Zeilen ist eine Trefffläche nur 28 × 28. Mit der größten Schrift liegen im Vorrat Name und Menge übereinander |
-| **Pleje** | Weiß auf dem grünen Wischknopf („Erledigt“) hat 3,4 : 1, im Dunkeln nur 2,0 |
-| **Pleje, Vink, Hus, Kvit** | Der graue Text im Suchfeld hat hell nur 4,4 : 1. Das Zeichen in der Leiste schrumpft beim Drücken auch bei „Bewegung reduzieren“ |
-| **Alle** | Im Suchfeld sieht man den Fokus der Tastatur nicht, und beim Anmelden wird der wartende Knopf blass statt grau |
-| **Alle** | Der Hauptknopf ist im Dunkeln mal kräftig mit weißer Schrift, mal hell mit dunkler. Hell ist er beim Anmelden und im Kopf eines Blatts |
-| **Vink** | Der Knopf „Aufheben“ fragt nach, obwohl es danach „Rückgängig“ gibt. Beim Wischen und im Menü nach langem Drücken geht es ohne Frage |
-| **Vink, Hus** | Die Kästchen links in einer Zeile sind 30 groß, in Pleje 29 |
-| **Pleje, Hus** | Der Knopf in der Zeile heißt einmal `.kapselknopf` und ist getönt, einmal `.pille` und ist grau |
-| **Pleje** | Die leise Fläche des Akzents ist im Dunkeln grau statt pflaumig getönt |
-| **Styr, Kvit** | Rot, Orange und Grün heißen dort `--signal-…` und `--rot`, `--orange`, `--gut` statt `--schwere-…`, die Töne sind eine Spur anders. Pleje, Vink und Hus benutzen daneben auch noch einzelne `--signal-…` |
-| **Kvit** | Ben heißt dort Bo |
+| **Styr** | Am Herd sind die Zutaten eines Rezepts 44 hoch und haben keine Linien, denn man liest sie und tippt sie nicht an. Im Kochmodus und beim Aufnehmen eines Rezepts sind die Knöpfe 56 bis 72 hoch, wegen der nassen Finger |
+| **Styr** | Auf farbigen Flächen steht dort teils dunkle Schrift, etwa an der Scanstation. Die Flächen heißen `--schwere-…-flaeche` |
+| **Styr** | Die Tastatur im Blatt regelt `feldeingabe.ts`, in den anderen Apps `eingabe.ts`. Unter diesem Namen zerlegt Styr „500 g Mehl“ |
+| **Vink** | Im Aktionsblatt gilt Rot erst, wenn die Frage zu lesen war |
+| **Hus** | `Blatt.svelte` ist ein Blatt des Grundrisses. Zurück, Ziehen und Fokus sind auf Tore, Schlösser und Pläne abgestimmt |
 
-Das ist eine Liste, kein Auftrag. Die Maße gelten seit dem 25. Dezember für Pleje, Vink, Kvit und Hus und seit dem 28. auch für Styr.
-
-Mit Absicht anders ist Styr am Herd: Die Zutaten eines Rezepts sind 44 hoch und haben keine Linien, denn man liest sie und tippt sie nicht an. Im Kochmodus und beim Aufnehmen eines Rezepts sind die Knöpfe 56 bis 72 hoch, wegen der nassen Finger.
+Kommt eine Abweichung dazu, die niemand wollte, steht sie hier, bis sie behoben ist. Eine Liste ist das, kein Auftrag.
 
 ## Bevor etwas dazukommt
 

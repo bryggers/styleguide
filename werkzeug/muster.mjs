@@ -105,7 +105,7 @@ function bausteine() {
 .plakette { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--akzent); color: var(--text-auf-akzent); font-size: 14px; font-weight: 600 }
 .zeile { font: inherit; cursor: pointer } .zeile .inhalt > span { display: block } .gruppe > h2 { font-size: var(--kopfzeile) } .grau > h2 { color: var(--text-zweit) }
 .knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .voll, .ton { min-height: var(--zeile); border: 0; border-radius: 999px; font: 600 1em var(--schrift); cursor: pointer }
-.voll { background: var(--akzent-voll); color: var(--text-auf-voll) } .ton { background: var(--akzent-leise); color: var(--akzent) } .ruht { grid-column: 1 / -1; background: var(--ruhend); color: var(--ruhend-inhalt) }
+.voll { background: var(--akzent-voll); color: var(--text-auf-voll) } .ton { background: var(--akzent-leise); color: var(--akzent) } .ruht { grid-column: 1 / -1; background: var(--ruhend); color: var(--text-zweit) }
 .k-schalter .liste > li + li .zeile { border-top: 0 }
 .k-hinweis .platz { position: static; padding: 0; display: flex } .k-hinweis .hinweis { width: 100%; box-sizing: border-box }
 .k-aktion { position: relative; padding: 16px; border-radius: 18px; background: rgb(0 0 0 / .35) } .k-aktion .stapel { position: static; max-height: none }
