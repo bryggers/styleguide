@@ -9,15 +9,19 @@ import { fileURLToPath } from 'node:url';
 export const HIER = dirname(fileURLToPath(import.meta.url));
 export const WURZEL = resolve(HIER, '..');
 const REPOS = process.env.BRYGGERS_REPOS ?? resolve(WURZEL, '..');
+/** Was noch nicht auf `origin/main` liegt, lässt sich vorher ansehen: `BRYGGERS_ZWEIG=mein-zweig`. Ein Repo ohne diesen Zweig liest weiter `origin/main`. */
+const ZWEIG = process.env.BRYGGERS_ZWEIG;
 
 export const APPS = ['styr', 'pleje', 'vink', 'hus', 'kvit'];
 export const NAME = { bryggers: 'Bryggers', styr: 'Styr', pleje: 'Pleje', vink: 'Vink', hus: 'Hus', kvit: 'Kvit' };
 
 const git = (repo, ...was) => execFileSync('git', ['-C', resolve(REPOS, repo), ...was], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const gemerkt = {};
+const zweig = (repo) => (gemerkt[repo] ??= ZWEIG && git(repo, 'branch', '--list', ZWEIG).trim() ? ZWEIG : 'origin/main');
 /** Eine Datei, wie sie auf `origin/main` steht. */
-export const datei = (repo, pfad) => git(repo, 'show', `origin/main:${pfad}`);
-export const stand = (repo) => git(repo, 'log', '-1', '--format=%h %cs', 'origin/main').trim();
-export const dateien = (repo, ordner) => git(repo, 'ls-tree', '--name-only', `origin/main:${ordner}`).trim().split('\n');
+export const datei = (repo, pfad) => git(repo, 'show', `${zweig(repo)}:${pfad}`);
+export const stand = (repo) => git(repo, 'log', '-1', '--format=%h %cs', zweig(repo)).trim();
+export const dateien = (repo, ordner) => git(repo, 'ls-tree', '--name-only', `${zweig(repo)}:${ordner}`).trim().split('\n');
 
 /** Playwright liegt schon in den Repos der Apps daneben, von dort wird es genommen. */
 export function playwright() {
